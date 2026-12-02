@@ -1,8 +1,9 @@
 +++
-date = '2026-11-26'
+date = '2026-12-02'
 draft = false
 title = 'Alien Chess: XEN, HUM, ARCH'
 slug = 'xen-hum-arch'
+aliases = ['/2026/11/26/xen-hum-arch/']
 categories = ['thoughts']
 tags = ['chess', 'game-design']
 usekatex = false
