@@ -64,7 +64,7 @@ There are many other openings that had balanced scores, and others that were in 
 
 # Three annotated games {#three-games-from-self-play}
 
-I wanted games where both sides get to try something for a while, so I asked Codex to pick the most interesting games that stayed close, one for each pairing. 
+I wanted games where both sides get to try something for a while, so I asked Codex to pick the most interesting games that stayed close, one for each pairing.
 
 The depth-14 evaluation stayed within a pawn of even for 32 to 85 plies in a row (one ply is one side's move).
 
@@ -76,13 +76,15 @@ The depth-14 evaluation stayed within a pawn of even for 32 to 85 plies in a row
 
 # Membranes
 
-What would a game look like if you took the pieces off the board and left their influence behind? Here are six games, two for each pairing, from the first move to checkmate.
+The following are some animations I call "membranes" to show how the races are "controlling" the board. To be honest, I was curious to see if the computer would play XEN the way I'd imagined it (some sort of "mold"/"bug colony" that grows in control). The results were just a little underwhelming, but here are the "membrane" animations.
 
 {{< xha_membranes >}}
 
-I don't think these animations prove anything. I just like watching which squares each race controls.
+The animations don't prove anything...
 
 # Some Puzzles
+
+And lastly, I invited ChatGPT to scan existing games that had already been played (60k++ games were played by the engine) to see if it could find interesting puzzles and tactics. The results were again a little underwhelming (with a few notable exceptions), so here are some tactics from *alien chess*.
 
 {{< xha_replay game="xen-skitter-fork" mode="tactic" >}}
 
@@ -117,3 +119,17 @@ Find South's first move. North gets a reply, and then you get to give mate. Ther
 {{< xha_replay game="mate-three-arch-assembly" mode="tactic" >}}
 
 {{< xha_replay game="mate-three-arch-disassembly" mode="tactic" >}}
+
+# Final thoughts
+
+It wasn't the *programming* experience I imagined it to be, but I tried to do my best and learn something during this process, and I had some **random** realisations.
+
+1. I understand more about the internals of Stockfish. For example, I didn't know about the heuristic component of piece evaluation or how it measures king safety and assesses mobility and dynamism.
+
+2. After I finished the project and brought it to a decent MVP state, the taste was bittersweet. Maybe because all my life I've trained myself to put effort into things I want to derive pleasure from. This was more of an exercise in vibe coding.
+
+3. I don't expect that anyone will actually play this, but personally, I am going to play until I'm able to beat the first level of difficulty, which should blunder 25% of the time.
+
+4. I forget what pieces are worth, so not all the exchanges I make are advantageous.
+
+5. I might vibe-code a multiplayer server for it, someday.
