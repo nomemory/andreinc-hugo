@@ -1,32 +1,117 @@
 
+:root {
+    --tetris-background: #EAEAEA;
+}
+
 body {
     user-select: none;
     touch-action: manipulation;
 }
 
+.tetris-log, .tetris-shell {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 20px;
+    border: 2px solid #111;
+    background-color: #F6F8FA;
+    color: #111;
+    font-family: "Courier New", Courier, monospace;
+    line-height: 1.6;
+}
+
+.tetris-log .tetris-shell {
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+}
+
+body.arcade-game, .arcade-game .tetris-shell {
+    background-color: var(--tetris-background);
+}
+
+.tetris-controls {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #111;
+    background: #FFF;
+}
+
+.tetris-controls label {
+    display: block;
+    cursor: pointer;
+}
+
+.tetris-controls label + label {
+    margin-top: 10px;
+}
+
+.tetris-controls label span {
+    display: block;
+    margin-left: 25px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.tetris-board {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 20px 0;
+}
+
 #tetris-sketch {
-    /* The Border */
-    border: 4px solid #000000;
-    
-    /* Rounded corners to match your in-game panels */
-    border-radius: 12px;
-    
-    /* Layout: ensures the div fits the canvas size exactly */
     display: inline-block;
-    line-height: 0; /* Prevents tiny ghost spacing at the bottom */
-    
-    /* Optional: centering it on your blog page */
+    max-width: 100%;
+    overflow: hidden;
     margin: 20px auto;
-    
-    /* Background color to avoid transparency issues */
-    background-color: #FFFFFF;
-    
-    /* Optional: A hard shadow to match your buttons */
-    box-shadow: 8px 8px 0px #000000;
+    border: 4px solid #111;
+    border-radius: 12px;
+    background-color: #000;
+    box-shadow: 8px 8px 0 #000;
+    line-height: 0;
 }
 
 #tetris-sketch canvas {
-    /* Ensures the canvas inside also respects the rounded corners */
-    border-radius: 8px;
     display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 8px;
+}
+
+.arcade-game .tetris-shell {
+    display: grid;
+    grid-template-rows: auto minmax(min(48vw, 10rem), 1fr);
+    gap: 0.75rem;
+    block-size: var(--arcade-height);
+    padding: var(--arcade-gutter);
+}
+
+.arcade-game .tetris-controls {
+    margin: 0;
+    padding: 0.65rem;
+}
+
+.arcade-game .tetris-board {
+    container-type: size;
+    display: grid;
+    place-items: center;
+    margin: 0;
+}
+
+.arcade-game #tetris-sketch {
+    box-sizing: border-box;
+    width: min(100cqw, 100cqh, 808px);
+    margin: 0;
+}
+
+@media (min-width: 640px) {
+    .arcade-game .tetris-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .arcade-game .tetris-controls label + label {
+        margin-top: 0;
+    }
 }

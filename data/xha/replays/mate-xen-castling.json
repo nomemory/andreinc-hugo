@@ -1,0 +1,22 @@
+{
+  "title": "The original Thorn",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "castling": { "south": { "queenSide": true } },
+    "position": {
+      "north": { "c3": "K", "e3": "P" },
+      "south": { "c1": "T", "e1": "K", "b4": "S", "d5": "S" }
+    }
+  },
+  "moves": "e1c1",
+  "tactic": {
+    "after": 0,
+    "mate": 1,
+    "notes": {
+      "0": "South's Hiveheart and the original Thorn on c1 have yet to move. Notice that the pawn on e3 can take a Thorn that moves to d2.",
+      "1": "Select the Hiveheart on e1 and then the Thorn on c1 to swap them. From e1 the Thorn checks along the diagonal through d2. The pawn cannot capture on an empty square, and the Hiveheart on c1 covers b2, c2 and d2."
+    }
+  }
+}

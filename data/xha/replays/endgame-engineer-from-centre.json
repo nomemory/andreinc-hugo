@@ -1,0 +1,32 @@
+{
+  "title": "Engine from d4 to e1",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "d4": "K" },
+      "south": { "b1": "K", "f5": "E" }
+    }
+  },
+  "moves": "b1c2 d4e3 f5g4 e3f2 c2d2 f2f1 d2e3 f1e1 g4e2",
+  "notes": {
+    "0": "The Engine covers the fifth rank from f5. Bring South's Core up to help close the squares below North.",
+    "1": "From c2, the Core covers c3 and d3. The Engine controls c5, d5 and e5 and also covers e4. North can go to c4 or e3.",
+    "2": "North goes to e3. Can you take the fourth rank away while leaving South's Core room to get closer?",
+    "3": "The Engine slides to g4. It shuts off the fourth rank and covers f3 and e2 on the diagonal. North's only move is f2.",
+    "4": "North is one square from the edge. Leave the Engine on g4 while South's Core comes across."
+  },
+  "tactic": {
+    "after": 4,
+    "mate": 3,
+    "notes": {
+      "0": "South's Core can take away e1, e2 and e3 in one move. The Engine already cuts off the g-file.",
+      "1": "From d2, the Core covers the e-file exits. The Engine covers f3 and the g-file, so North must step down to f1.",
+      "2": "North reaches the first rank. Bring the Core into position to protect the Engine when it checks.",
+      "3": "From e3, South's Core guards e2 and f2 and leaves e1 open. With the g-file covered, North has just that one move.",
+      "4": "North is on e1. Which square lets the Engine check from one step away with the Core's protection?",
+      "5": "The Engine slides to e2 and gives check. It covers d1 and f1 on its diagonals, d2 and f2 along the rank, and South's Core protects it."
+    }
+  }
+}

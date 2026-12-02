@@ -1,0 +1,42 @@
+{
+  "title": "A Queen for an Apex",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "north"
+  },
+  "moves": "d7d5 g2g3 c7c5 a1c1+ b8c6 f1g2 e7e6 d3d4 c5d4 e3d4 c6d4 c2c4 g8f6 c4d5 e6d5 e1g1 f8d6 c1c3 d4c6 a2a3 e8g8 b2b4 c8f5 d2d4 a8c8 c3e1 d8b6 e2e3 b6a6 b4b5 a6b5 e1e2 b5b6 e2b2 b6a6 b2b1~r f5b1 b2b1 c6a5 g2h3 a5c4 h3c8 f8c8 a3a4 a6c6 f2f3 a7a5 f1f2 h7h6 g1h1 f6h7 f2e2 d6b4 h2h4 c6d7 h1g1 h7f6 b1c1 d7f5 d1f2 c8c6 g1g2 f6e4 f3e4 f5f2 g2f2 d5e4 f2g1 g8f8 e2c2 c4e3 c2c6 b7c6 c1c6 e3f5 g1f1 f5g3 f1f2 g3f5 c6b6 b4c3 f2f1 f5h4 b6b8 f8e7 b8b5 h4f3 b5c5 c3b4 c5c7 e7f6 d4d5 f3d4 f1f2 d4f5 c7b7 h6h5 b7b5 h5h4 b5b8 f6e5 b8b7 h4h3 f2f1 e4e3 b7b8 f5g3 f1g1 e3e2 g1h2 g3e4 b8e8 e5d5 e8e4 d5e4 h2h3 e2e1q h3g4 e1h1 g4g3 b4e1 g3g4 h1h4",
+  "notes": {
+    "0": "Hum has the first move, from the North side. Watch how long the two sides can trade pieces without settling anything. The depth-14 scores stay within a pawn of even for 32 consecutive positions, from after move 11 to just after Hum's 27th move. The e-file is what finally changes the game.",
+    "4": "Arch assembles on c1 before its left wing starts to move. The b1 square begins empty, so the Rail can cross it to meet the Brace. That frees a1 and gives Arch a piece that can later leave c1 along a diagonal as well as a file.",
+    "18": "From c3 the Engine attacks the Knight on d4 along the diagonal. A move like a3 gives Arch room on the wing, but the Knight gets to stay on d4 until Hum chooses to move it. This time Hum retreats with it to c6.",
+    "22": "The b-Link is going to give the Engine room on the second rank. Hum develops the Bishop to f5 rather than immediately taking anything. From f5 the Bishop's diagonal runs through e4, d3 and c2 to b1. Keep that in mind when the Engine reaches b2.",
+    "30": "Arch pushes the b-Link into the Queen's reach. The point of giving up the Link is to gain time for Ee1–e2 and Ee2–b2, with a way to split the Engine once it gets there. Ad1–b2 was another roughly equal plan in the engine's search. It keeps the Link on the board and uses the Apex to occupy b2 instead.",
+    "36": "The Brace goes to b1 and the Rail stays on b2 to take back if Hum captures. Advancing f3 instead would keep the Engine together, but it wouldn't offer the Bishop exchange or make another assembly available. The split gives the Brace on g2 and the Rail on f1 the option of forming a new Engine.",
+    "42": "Arch chooses a simpler trade. From h3 the Brace sees all the way to c8. It takes the Rook and lets the other Rook recapture. Now both sides have fewer ways to contest the open files, and Hum's Knight on c4 is still where it was.",
+    "53": "The Bishop goes to b4 and eyes e1 through c3 and d2. It also makes the Rail on e2 think twice about stepping down that file after the Queen joins in. Compare Qc6–d7 first. One engine line allows Le3–e4 immediately, followed by the Links and pawns exchanging in the centre.",
+    "59": "From f5 the Queen can take on f3 if the Link sits still, but the more interesting line opens if that Link moves. The Apex goes to f2 next, right behind it. Try to spot a way to make the Link leave the f-file.",
+    "63": "Ne4 offers the Knight to the f3 Link. If the Link takes, the Queen has a straight route from f5 to the Apex on f2. Rc6–e6 also keeps an advantage for Hum in the engine's search, but the Apex can retreat to d1 in that line. The Knight move makes Arch decide now.",
+    "64": "Arch takes the Knight. Moving the Apex to d3 saves it, but the Knight can take on g3 and attack the Rail on e2 from there. Taking on e4 allows the Queen to trade herself for the Apex, after which Hum's d5 Pawn can recapture on e4.",
+    "67": "The new Pawn on e4 is still blocked by the Link on e3. Hum's other Knight is on c4 and can take that Link. The Queen trade is easier to understand if you follow the infantry that is left after it instead of stopping when the two biggest pieces come off.",
+    "71": "The c4 Knight takes the e3 Link and frees the e-Pawn. Retreating the Bishop to a3 is playable, but gives Arch time to move a Rail to e1 in one engine line. In the game the Rails trade on c6, and the Pawn survives.",
+    "91": "Hum brings its King to f6. The Rook can check from c6 in the engine's line, but the King can go to g5 and stay active. On e6 instead, the King would have to move again after d5+. The King isn't just hiding from checks here. It has a Pawn to help.",
+    "107": "The Knight gives check from g3 so the e-Pawn can go to e2 on the next turn. Pushing the h-Pawn first also looks winning, but the Rail can check from e8 and make Hum interpose the Bishop. A check of Hum's own buys time for the more advanced Pawn.",
+    "114": "The Rail takes the Knight on e4 and Hum's King takes back. The Core can take the h-Pawn, but the e-Pawn is already on e2. Now the Queen that Hum traded for the Apex is about to be replaced.",
+    "117": "Hum promotes with the Bishop still on b4. With a Rook instead, one line goes Core g2, Ra1, Core h2, and the Rook takes on a4. The Queen can go the other way, to h1, where her diagonal cuts off g2 and f3. See what the Bishop can do from e1."
+  },
+  "tactic": {
+    "after": 118,
+    "mate": 3,
+    "notes": {
+      "0": "The Core has just reached g4. The Queen could look for an immediate check, but there's a square she can reach that sets up a check from the Bishop first.",
+      "1": "Qh1 is quiet. It covers g2 and f3 along the diagonal and sets up the trip to h4. The Core goes to g3.",
+      "3": "The Bishop checks along e1–f2–g3. Be7 also forces mate in the engine's search, but gives the Core time to get to f2. The check from e1 drives it back to g4 and leaves the Bishop protecting h4.",
+      "5": "The Queen checks from h4, right next to the Core. The Bishop on e1 protects her and Hum's King on e4 takes away f3, f4 and f5."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-depth14-full-matched/runs/d14-hum-arch-11.json",
+    "gameId": 8
+  }
+}

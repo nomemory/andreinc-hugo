@@ -1,0 +1,99 @@
+[
+  {
+    "id": "open-b-file",
+    "title": "The open b-file",
+    "caption": "Hum gives up both rooks. Watch the pressure disappear from the b-file and come back when the queen takes over b7.",
+    "replay": "hum-xen-rook-sacrifice",
+    "commentary": [
+      { "ply": 3, "text": "Hum advances the d-pawn. The bishop on c1 now has a diagonal all the way to h6." },
+      { "ply": 16, "text": "Xen’s Mantis takes the b-pawn. That leaves the b-file open for Hum’s rooks." },
+      { "ply": 25, "text": "Hum puts a rook on b1. Its reach goes straight up to the Grub on b7." },
+      { "ply": 55, "text": "The knight goes to a4. It covers b6 and clears the queen’s diagonal to a6." },
+      { "ply": 60, "text": "The first rook makes it to b7. A Springtail takes it, and Hum loses its cover of a7 and b8." },
+      { "ply": 67, "text": "The second rook takes over b7. It has the a6 pawn behind it." },
+      { "ply": 72, "text": "The Mantis takes the second rook on a7. Now b7 is empty again." },
+      { "ply": 73, "text": "The queen takes over b7 and mates on a8. The same pawn on a6 protects her." }
+    ]
+  },
+  {
+    "id": "queenside-net",
+    "title": "Across to the queenside",
+    "caption": "Xen’s pressure spreads toward the a-file. A Springtail holds the Hiveheart there until the Mantis delivers mate.",
+    "source": { "run": "d14-hum-xen-40", "gameId": 3 },
+    "commentary": [
+      { "ply": 5, "text": "Xen swaps its Hiveheart and Thorn on the back rank. The outline of its field stays put." },
+      { "ply": 18, "text": "Hum’s c-pawn advances to c5. Its capture diagonals now reach b6 and d6." },
+      { "ply": 47, "text": "A Springtail takes the bishop on f3. Hum loses its cover of h1 and h5." },
+      { "ply": 57, "text": "A Springtail leaps from g4 to g2. Xen picks up six squares, including g1 and e2." },
+      { "ply": 73, "text": "The Mantis takes Hum’s knight on f6. Watch Hum’s colour thin out near the top right." },
+      { "ply": 81, "text": "Xen takes the queen on e2 and reaches farther along the first rank." },
+      { "ply": 93, "text": "The Thorn takes the knight on c3. Its diagonals now reach b2 and a1." },
+      { "ply": 101, "text": "The Mantis slides to b5. Its knight reach gives mate on a3." }
+    ]
+  },
+  {
+    "id": "new-architect",
+    "title": "A new Apex",
+    "caption": "Arch loses its Apex in the middle of the board. A Link promotes on h1 and Arch’s pressure reappears along the first rank.",
+    "replay": "hum-arch-architect-promotion",
+    "commentary": [
+      { "ply": 8, "text": "Arch assembles an Engine on c8. Its reach changes, and the total stays at 32 squares." },
+      { "ply": 34, "text": "The Engine splits. The Rail stays on g6 to hold the g-file." },
+      { "ply": 49, "text": "Hum’s queen takes the Apex on d7. Arch loses cover of eleven squares." },
+      { "ply": 50, "text": "The Engine takes the queen in return. Hum’s field shrinks by thirteen squares." },
+      { "ply": 72, "text": "Arch’s h-Link gets to h4. Watch the bottom right as it works toward promotion." },
+      { "ply": 84, "text": "Arch splits its Engine again. The Brace on h3 and Rail on g3 both cover g2." },
+      { "ply": 88, "text": "The h-Link promotes to an Apex. Its reach runs along the bottom rank as far as a1." },
+      { "ply": 92, "text": "Arch’s Core takes the last Hum rook. Hum loses thirteen more squares of cover." },
+      { "ply": 96, "text": "The Apex mates from b3. Its knight jumps take away a1 and c1." }
+    ]
+  },
+  {
+    "id": "hum-promotion",
+    "title": "A pawn becomes a queen",
+    "caption": "Hum brings a pawn up the h-file. The new queen checks from h1, then crosses to b7 to join the rook.",
+    "source": { "run": "d14-hum-arch-25", "gameId": 5 },
+    "commentary": [
+      { "ply": 12, "text": "Arch’s d-Link reaches d6 and now covers c5 and e5." },
+      { "ply": 27, "text": "Hum’s knight takes on e4. Its jumps add d6 and f6 to Hum’s reach." },
+      { "ply": 44, "text": "Arch splits the Engine. Its Rail takes the seventh rank from a7." },
+      { "ply": 59, "text": "Hum’s bishop takes the Apex on d6. Arch loses cover of seventeen squares in one move." },
+      { "ply": 87, "text": "Hum promotes on h8. The new queen’s reach runs all the way down the h-file." },
+      { "ply": 89, "text": "The queen drops to h1. A new diagonal lights up through f3 and e4 to the Core on d5." },
+      { "ply": 95, "text": "Hum’s rook takes Arch’s last Rail on e6. The e-file changes colour again." },
+      { "ply": 97, "text": "Hum mates from g7. The queen checks on a diagonal and closes the squares around f8." }
+    ]
+  },
+  {
+    "id": "skitter-corner",
+    "title": "The Springtail closes the corner",
+    "caption": "Arch’s reach up the e-file vanishes when it loses its Rail. Xen closes the exits around h1 a square at a time.",
+    "replay": "xen-arch-skitter-net",
+    "commentary": [
+      { "ply": 3, "text": "Xen’s Mantis jumps to c6. Seven more squares come into Xen’s reach." },
+      { "ply": 24, "text": "Arch splits its first Engine and reassembles with a different Brace, now on e2." },
+      { "ply": 48, "text": "The Engine reassembles at f3. Its reach now runs all the way up to f8." },
+      { "ply": 76, "text": "The Apex reaches c3. Arch’s field spreads left and picks up twelve squares overall." },
+      { "ply": 107, "text": "The Mantis takes the Apex on g2 with check. Arch’s cover drops from 35 squares to 19." },
+      { "ply": 127, "text": "A Xen Grub promotes on d1. The new Mantis reaches into the bottom left." },
+      { "ply": 131, "text": "The Mantis takes Arch’s Rail on e1. Watch Arch’s colour disappear from the e-file." },
+      { "ply": 135, "text": "The Springtail leaps to f2. It gives up cover around f4 and takes away the Core’s exit on h2." },
+      { "ply": 141, "text": "The Mantis checks h1 and covers g1. The Springtail closes g2 and h2. That’s mate." }
+    ]
+  },
+  {
+    "id": "central-mate",
+    "title": "Mate in the middle",
+    "caption": "Xen still covers more squares at the finish. Arch’s Apex covers the ones that matter around f5.",
+    "source": { "run": "d14-xen-arch-13", "gameId": 12 },
+    "commentary": [
+      { "ply": 5, "text": "Xen’s Mantis jumps to c6 and extends the green field down to the fourth rank." },
+      { "ply": 18, "text": "An Arch Link pushes to c5. Its diagonals now reach b6 and d6." },
+      { "ply": 27, "text": "The Mantis goes from e4 to g5. Xen’s reach moves right, away from the centre." },
+      { "ply": 43, "text": "Xen’s Hiveheart takes the Engine on c7. Nine squares drop out of Arch’s field." },
+      { "ply": 46, "text": "Arch puts a Rail on c1. Check down the c-file drives the Hiveheart toward the middle." },
+      { "ply": 51, "text": "A Link check from d4 drives Xen’s Hiveheart to f5." },
+      { "ply": 54, "text": "Mate from e5. The Apex checks along the rank and jumps to cover g4 and g6." }
+    ]
+  }
+]

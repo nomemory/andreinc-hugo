@@ -1,0 +1,62 @@
+{{- $key := .Get "game" -}}
+{{- $record := index site.Data.xha.replays $key -}}
+{{- if not $record -}}
+    {{- errorf "Unknown Xen, Hum, Arch game %q at %s" $key .Position -}}
+{{- else -}}
+    {{- $id := printf "xha-replay-%s-%d" .Page.File.UniqueID .Ordinal -}}
+    {{- $mode := .Get "mode" | default "game" -}}
+    {{- if not (or (eq $mode "game") (and (in (slice "tactic" "puzzle") $mode) $record.tactic)) -}}
+        {{- errorf "Invalid Xen, Hum, Arch replay mode %q at %s" $mode .Position -}}
+    {{- end -}}
+    <section class="xha xha-replay" aria-labelledby="{{ $id }}" data-xha-replay data-mode="{{ $mode }}" data-record="{{ $record | jsonify }}">
+      <header class="xha-heading">
+        <div>
+          <h3 id="{{ $id }}">{{ $record.title }}</h3>
+          <p class="xha-replay-matchup">North {{ $record.start.northRace | title }} · South {{ $record.start.southRace | title }}</p>
+        </div>
+        {{ if ne $mode "puzzle" }}
+          {{ with $record.tactic }}
+            <button type="button" data-tactic hidden>{{ if eq $mode "tactic" }}Full game{{ else }}{{ with .mate }}Mate in {{ . }}{{ else }}Find the tactic{{ end }}{{ end }}</button>
+          {{ end }}
+        {{ end }}
+      </header>
+      <div class="xha-replay-grid" data-replay-content hidden>
+        <div>
+          <div class="xha-board-wrap">
+            <canvas class="xha-canvas" width="800" height="800" role="img" aria-label="Xen, Hum, Arch board"></canvas>
+            <div class="xha-attempt" data-attempt role="group" aria-label="Puzzle board" aria-describedby="{{ $id }}-input" hidden></div>
+          </div>
+          <span class="xha-replay-input" id="{{ $id }}-input">Select a piece, then its destination. Use the arrow keys and press Enter to select a square. Escape clears the selection.</span>
+          <div class="xha-tools" data-attempt-split role="group" aria-label="Disassemble Engine" hidden>
+            <button type="button" data-stays="R" aria-pressed="false">Split · Rail stays</button>
+            <button type="button" data-stays="B" aria-pressed="false">Split · Brace stays</button>
+          </div>
+          <div class="xha-tools" data-attempt-promotion role="group" aria-label="Promote your piece" hidden>
+            <div class="xha-replay-steps" data-attempt-choices></div>
+            <button type="button" data-attempt-cancel>Cancel</button>
+          </div>
+          <div class="xha-tools" aria-label="Replay controls" role="group">
+            <div class="xha-replay-steps" data-steps>
+              <button type="button" data-step="start" aria-label="First position">⏮</button>
+              <button type="button" data-step="previous" aria-label="Previous move">←</button>
+              <button type="button" data-step="next" aria-label="Next move">→</button>
+              <button type="button" data-step="end" aria-label="Final position">⏭</button>
+            </div>
+            <button type="button" data-flip>Flip board</button>
+            <button type="button" data-restart hidden>Restart puzzle</button>
+          </div>
+        </div>
+        <div class="xha-replay-detail">
+          <div class="xha-replay-caption" aria-live="polite" aria-atomic="true">
+            <p class="xha-turn" data-replay-status></p>
+            <p data-note hidden></p>
+            <p class="xha-replay-feedback" data-feedback hidden></p>
+          </div>
+          <button type="button" class="xha-primary" data-reveal hidden>Reveal solution</button>
+          <ol class="xha-replay-moves" aria-label="Moves" data-replay-moves></ol>
+        </div>
+      </div>
+      <p data-replay-error hidden></p>
+      <noscript><p>Enable JavaScript to step through this game.</p></noscript>
+    </section>
+{{- end -}}

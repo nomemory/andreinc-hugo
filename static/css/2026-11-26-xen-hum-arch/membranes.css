@@ -1,0 +1,134 @@
+.xha-films {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.xha-film {
+    --film-ink: #f0edf6;
+    --film-muted: #b9bacb;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #2e3042;
+    border-radius: 12px;
+    background: #12141e;
+    color: var(--film-ink);
+    color-scheme: dark;
+    font: 0.9rem/1.45 system-ui, sans-serif;
+}
+
+.xha-film [hidden] { display: none; }
+.xha-film-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.95rem;
+}
+.xha-film h3 {
+    margin: 0;
+    color: inherit;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.xha-film-screen {
+    position: relative;
+    background: #0e1220;
+}
+.xha-film-screen canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+.xha-film-membranes::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, #f5e9ff19 1px, transparent 1px),
+        linear-gradient(#f5e9ff19 1px, transparent 1px);
+    background-size: 12.5% 12.5%;
+}
+
+.xha-film-legend, .xha-film-game-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    padding: 0.75rem 0.95rem 0;
+}
+.xha-film-game-details {
+    gap: 0.2rem 0.8rem;
+    color: var(--film-muted);
+    font-size: 0.8rem;
+}
+.xha-film-game-details [data-film-game-move] { color: var(--film-ink); }
+.xha-film-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+}
+.xha-film-side::before {
+    content: "";
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: var(--race-color);
+}
+.xha-film-side[data-race="xen"] { --race-color: #6ce6b9; }
+.xha-film-side[data-race="arch"] { --race-color: #b6a2ff; }
+.xha-film-side[data-race="hum"] { --race-color: #ffb66e; }
+.xha-film-side [data-coverage] {
+    color: var(--film-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.xha-film-controls {
+    display: grid;
+    grid-template-columns: auto minmax(3rem, 1fr) auto;
+    gap: 0.65rem;
+    align-items: center;
+    padding: 0.55rem 0.95rem 0;
+}
+.xha-film :is(.xha-film-controls, .xha-film-heading) button {
+    min-width: 4.15rem;
+    min-height: 44px;
+    padding: 0 0.55rem;
+    border: 1px solid #4d4b64;
+    border-radius: 6px;
+    background: #27283b;
+    color: var(--film-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    font: 600 0.8rem system-ui, sans-serif;
+}
+.xha-film :is(.xha-film-controls, .xha-film-heading) button:hover { background: #363852; }
+.xha-film :is(button, input):focus-visible { outline: 2px solid #decaff; outline-offset: 3px; }
+.xha-film-controls input {
+    min-width: 0;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: #c2b5ff;
+    cursor: pointer;
+}
+.xha-film-controls [data-film-progress] {
+    min-width: 4.5rem;
+    color: var(--film-muted);
+    text-align: right;
+    font-size: 0.765rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.xha-film figcaption {
+    margin: 0;
+    min-height: calc(4lh + 0.7rem + 0.95rem);
+    padding: 0.7rem 0.95rem 0.95rem;
+    color: var(--film-muted);
+    text-align: left;
+    font: inherit;
+}

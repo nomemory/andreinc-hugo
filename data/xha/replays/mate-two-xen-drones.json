@@ -1,0 +1,23 @@
+{
+  "title": "Two Grubs give two checks",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "a5": "K" },
+      "south": { "a3": "P", "b2": "P", "c5": "M", "d5": "K" }
+    }
+  },
+  "moves": "b2b4 a5b5 a3a4",
+  "tactic": {
+    "after": 0,
+    "mate": 2,
+    "notes": {
+      "0": "The Grub on a3 is close enough to support the one on b2. Where could the two Grubs give check from?",
+      "1": "The Grub on b2 advances two squares and checks from b4. The Grub on a3 makes the advance possible and covers b4 if North tries to capture.",
+      "2": "North can only go to b5. The first Grub now covers a5. Can the other Grub give check from a protected square?",
+      "3": "The second Grub advances to a4 and gives mate. The Mantis guards a4 and a6 with knight jumps and b4 and b6 along its diagonals. South's Hiveheart covers the c-file exits."
+    }
+  }
+}

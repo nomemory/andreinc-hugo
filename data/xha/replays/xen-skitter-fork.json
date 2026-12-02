@@ -1,0 +1,29 @@
+{
+  "title": "The Apex on e8",
+  "start": {
+    "northRace": "arch",
+    "southRace": "xen",
+    "first": "south"
+  },
+  "moves": "d1c3 c7c5 e1f1 b7b6 b2b4 a8c8+ b4c5 b6c5 a1a3 e6e5 d3d4 c5d4 e3d4 c8b8~r c3b2 c8b8+ b1b3 e7e6 g1g3 h7h5 d4e5 d6e5 d2d3 f8c5 e2e4 f7f6 h1h3 g7g5 b2c4 d7d5 c4a6 b8b6 e1a5 b6c6~b a5a4 e8g8 e4d5 e6d5 b3b5 h5h4 a4b3 g8g7 b3d5 c5a3 c1a3 c6c2 a6b4 c2f2 f1e1 f8e8 b5b6 h4g3 b4c6 d8c8 b6b8 c8c7 b8b7 c7c8 b7b8 c8c7 b8b7 c7c8 a3d6 e5e4 b7c7 e4d3 c6e8 c8e8 c7e7 e8e7 d6e7 f2e2 e1d1 e2e7 h3g3 e7e2 a2a3 e2c2 g3e3 c2f2 e3d3 f2b2 d1c1 b2e2 c1d1 e2b2 d3d4 a7a5 d4d6 b2f2 h2h3 a5a4 d6e6 g5g4 h3g4 f2f4 e6e7 g7h6 d5f3 f4f3 g2f3 h6g5 e7e6 f6f5 e6e5 g5f6 e5f5 f6g7 d1e2 g7h8 e2e3 h8g7 e3e4 g7f8 g4g5 f8e8 g5g6 e8f8 e4e5 f8e8 g6g7 e8d7 g7g8m d7c6 e5d4 c6b6 g8d5 b6b5 f5f6 b5a6 d4c5 a6a7 f6d6 a7a6 d6b6 a6a5 d5c6",
+  "tactic": {
+    "after": 68,
+    "plies": 6,
+    "goal": {
+      "capture": "A",
+      "turns": 2
+    },
+    "notes": {
+      "0": "The Apex has just taken Xen’s Mantis with check. Can Xen get out of check and take the Apex within two moves?",
+      "1": "The Springtail blocks the e-file by leaping to e7. From there it checks the Core two squares away on g7 and threatens the Apex one square away on e8.",
+      "2": "If the Core moves, the Springtail can take the Apex itself. In the game the Apex takes the Springtail and gives check down the e-file.",
+      "3": "The Thorn takes the Apex on a one-square diagonal. That also gets Xen out of check.",
+      "4": "Arch sends the Rail to e2 with check. The Thorn is still on the e-file.",
+      "6": "The Rail takes the Thorn. Xen has traded a Springtail and a Thorn for the Apex."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-depth14-full-matched/runs/d14-xen-arch-07.json",
+    "gameId": 9
+  }
+}

@@ -91,7 +91,7 @@ const tetris = (s) => {
     const stepX = increment * radius; 
 
     const colors = {
-        background: '#EAEAEA', 
+        background: getComputedStyle(document.documentElement).getPropertyValue("--tetris-background").trim() || "#EAEAEA",
         panelStroke: '#111111', 
         gBufAxis: '#DDDDDD', 
         cBuffGraphLine: '#DDDDDD',

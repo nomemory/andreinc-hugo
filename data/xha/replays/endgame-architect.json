@@ -1,0 +1,25 @@
+{
+  "title": "The Apex mates from two squares away",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "b5": "K" },
+      "south": { "a1": "K", "e1": "A" }
+    }
+  },
+  "moves": "e1c3 b5b6 c3d5 b6a7 d5c7",
+  "tactic": {
+    "after": 0,
+    "mate": 3,
+    "notes": {
+      "0": "South's Core can stay on a1. Look for a knight check that starts pushing North toward the a-file.",
+      "1": "The Apex checks b5 with a knight jump from c3. Its queen moves cover a5, b4 and the c-file.",
+      "2": "North stays a file away from the edge for one more turn. Moving to a6 would already allow mate in one.",
+      "3": "The Apex jumps to d5 and checks b6 as a knight. Its queen moves take away b5, b7, c5 and c6.",
+      "4": "North heads to a7. Count the five squares around the King before giving the last check.",
+      "5": "The Apex checks along the seventh rank. Its queen moves cover b6, b7 and b8, and its knight jumps cover a6 and a8."
+    }
+  }
+}

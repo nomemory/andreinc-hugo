@@ -14,19 +14,23 @@
   {{- partial "style.html" . -}}
   {{- partial "custom_head.html" . -}}
 </head>
-<body>
-  
+<body{{ if and .IsPage (eq .Section "arcade") }} class="arcade-game"{{ end }}>
+
+  {{ block "site-header" . }}
   <header>
     {{- partial "header.html" . -}}
   </header>
+  {{ end }}
   
   <main>
     {{- block "main" . }}{{- end }}
   </main>
   
+  {{ block "site-footer" . }}
   <footer>
     {{- partial "footer.html" . -}}
   </footer>
+  {{ end }}
   
   {{- partial "custom_body.html" . -}}
 </body>

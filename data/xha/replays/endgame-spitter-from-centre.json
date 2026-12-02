@@ -1,0 +1,41 @@
+{
+  "title": "Thorn from d4 to h2",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "d4": "K" },
+      "south": { "f3": "K", "a2": "T" }
+    }
+  },
+  "moves": "a2e6 d4d3 e6d5 d3c3 f3e4 c3d2 d5b3 d2e2 b3c2 e2e1 e4f3 e1f1 c2d2 f1g1 d2e2 g1h1 e2f2 h1h2 f2g2",
+  "notes": {
+    "0": "South's Hiveheart covers e3 and e4. Look for a long diagonal that lets the Thorn take away c4 and d5 as well.",
+    "1": "The Thorn slides to e6. Its diagonal covers c4 and d5, and its one-square step covers e5. North can go to c5, c3 or d3.",
+    "2": "North goes to d3. Where can the Thorn move to take away d4 while keeping c4 covered?",
+    "3": "From d5, the Thorn covers d4 with a step and c4 along the diagonal. The Hiveheart still covers e2, e3 and e4, so North has to go left or down.",
+    "4": "North goes to c3. South's Hiveheart can come closer while the Thorn holds the same squares.",
+    "5": "From e4, South's Hiveheart covers d3 and d4. The Thorn covers b3 and c4 along its diagonals.",
+    "6": "North goes to d2. The Thorn has a diagonal that lets it cut off c2 and d1 from the same square.",
+    "7": "The Thorn slides to b3, covering c2 and d1 along a diagonal. North can go to c1, e1 or e2.",
+    "8": "North stays on the second rank for one more turn.",
+    "9": "From c2, the Thorn still covers d1 and adds d2 to the squares it controls. North chooses between f2 and the first rank.",
+    "10": "North reaches e1. South's Hiveheart can now take away the remaining exits onto the second rank.",
+    "11": "South's Hiveheart steps back to f3 to cover e2 and f2. The Thorn still covers d1, so North has to go to f1."
+  },
+  "tactic": {
+    "after": 12,
+    "mate": 4,
+    "notes": {
+      "0": "North is on f1. Step the Thorn along the second rank so its diagonals keep closing the squares behind North.",
+      "1": "The Thorn steps to d2 and takes away e1. South's Hiveheart covers e2, f2 and g2, leaving only g1.",
+      "2": "North goes to g1. Which step takes away f1?",
+      "3": "From e2, the Thorn covers f1 diagonally. North can only go to h1 or h2.",
+      "4": "North chooses the corner. Move the Thorn so that g1 is covered before giving the final check.",
+      "5": "The Thorn steps to f2, protected by the Hiveheart, and covers g1 diagonally. North has to come out of the corner to h2.",
+      "6": "North is on h2. The Thorn can step in beside it and still stay protected.",
+      "7": "From g2, the Thorn checks h2 with a step and takes away h1 and h3 on the diagonals. It also covers g1 and g3, and South's Hiveheart protects it."
+    }
+  }
+}

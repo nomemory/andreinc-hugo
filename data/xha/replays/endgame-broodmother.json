@@ -1,0 +1,38 @@
+{
+  "title": "The Mantis walks the King into the corner",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "b4": "K" },
+      "south": { "d4": "K", "h1": "M" }
+    }
+  },
+  "moves": "h1c6 b4b3 d4d3 b3b2 c6d4 b2c1 d3c3 c1d1 d4f3 d1c1 c3b3 c1b1 f3d2 b1a1 d2c3",
+  "notes": {
+    "0": "South's Hiveheart covers c3, c4 and c5. Find a check that takes away the squares above North as well.",
+    "1": "The Mantis slides to c6 and gives a knight check on b4. Its diagonal covers a4 and b5, and another jump covers a5.",
+    "2": "North goes to b3. South's Hiveheart can follow it down the board.",
+    "3": "From d3, South's Hiveheart keeps c2, c3 and c4 closed. North can go toward the a-file or down to b2.",
+    "4": "North chooses b2. Look for a check that takes away b3 and c2 at the same time.",
+    "5": "The Mantis checks b2 along the diagonal from d4. Its knight jumps cover b3 and c2.",
+    "6": "North chooses c1. South can walk its Hiveheart closer now that North is on the edge.",
+    "7": "From c3, South's Hiveheart takes away b2, c2 and d2. North has to stay on the first rank.",
+    "8": "North goes to d1. Use a diagonal check to send it back toward a1."
+  },
+  "tactic": {
+    "after": 8,
+    "mate": 4,
+    "notes": {
+      "0": "Try to send North the rest of the way to a1. Look for a knight move that gives check on a diagonal.",
+      "1": "The Mantis jumps to f3 and checks d1 along the diagonal. Another knight jump covers e1, so North has to go to c1.",
+      "2": "North is back on c1. Bring South's Hiveheart one step closer to the corner.",
+      "3": "From b3, South's Hiveheart keeps a2, b2 and c2 closed. The Mantis still covers d1 and d2.",
+      "4": "North goes to b1. The Mantis can give a knight check from a square that also covers c1.",
+      "5": "From d2, the Mantis checks b1 with a knight jump and takes away c1 along the diagonal.",
+      "6": "North reaches a1. Can you give check from a square that also covers a2 and b1?",
+      "7": "From c3, the Mantis checks a1 along the diagonal through b2. Its knight jumps cover a2 and b1."
+    }
+  }
+}

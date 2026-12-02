@@ -1,0 +1,23 @@
+{
+  "title": "The square beyond the Rail",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "e8": "K" },
+      "south": { "b6": "B", "c7": "R", "g6": "K" }
+    }
+  },
+  "moves": "b6c7+ e8f8 c7f7",
+  "tactic": {
+    "after": 0,
+    "mate": 2,
+    "notes": {
+      "0": "The Rail on c7 holds the seventh rank. How can Arch also cover d8 in one move?",
+      "1": "The Brace moves diagonally onto the Rail and assembles an Engine on c7. It keeps the seventh rank covered and takes away d8.",
+      "2": "North has to move to f8. The Engine can now check along either the f-file or the eighth rank.",
+      "3": "From f7, the Engine checks along the file and covers e8 and g8 on the diagonals. South's Core protects f7. Sliding to d8 also gives mate."
+    }
+  }
+}

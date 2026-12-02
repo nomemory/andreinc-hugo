@@ -1,0 +1,24 @@
+{
+  "title": "The knight blocks the diagonal",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "castling": { "south": { "queenSide": true } },
+    "position": {
+      "north": { "g4": "N", "h4": "K" },
+      "south": { "c1": "T", "e1": "K", "e4": "S", "f4": "M" }
+    }
+  },
+  "moves": "e1c1 g4f2 e1f2",
+  "tactic": {
+    "after": 0,
+    "mate": 2,
+    "notes": {
+      "0": "South's Hiveheart and the original Thorn on c1 have yet to move. Look at the diagonal from e1 to h4.",
+      "1": "The Hiveheart and Thorn swap squares. The Thorn on e1 checks along the diagonal through f2 and g3.",
+      "2": "The knight can block on f2. This is North's only reply.",
+      "3": "The Thorn captures the knight and checks again. The Mantis covers g3 and g5 on its diagonals and h3 and h5 with knight jumps. The Springtail controls g4 with its two-square leap."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{{- $names := slice "board.css" "engine.js" "pieces.js" "ai.js" "board.js" "worker.js" "guide.js" "replay.js" "puzzle.js" "puzzle-worker.js" "membranes.css" "membranes.js" "balanced-openings.js" -}}
+{{- $sources := slice -}}
+{{- range $names -}}
+    {{- $kind := cond (strings.HasSuffix . ".css") "css" "js" -}}
+    {{- $sources = $sources | append (readFile (printf "static/%s/2026-11-26-xen-hum-arch/%s" $kind .)) -}}
+{{- end -}}
+{{- /* Keep the browser and worker assets together under a versioned path. */ -}}
+{{- $version := slice $names $sources | jsonify | sha256 -}}
+{{- $urls := dict -}}
+{{- range $index, $name := $names -}}
+    {{- $asset := resources.FromString (printf "xha/%s/%s" $version $name) (index $sources $index) -}}
+    {{- $urls = merge $urls (dict $name $asset.RelPermalink) -}}
+{{- end -}}
+{{- return $urls -}}

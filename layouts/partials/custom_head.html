@@ -28,8 +28,18 @@ var sc_remove_link=1;
     </script>
 {{ end}}
 
-{{ if .Params.usep5js }}
+{{ $playTetris := .HasShortcode "sinusoidal_tetris" }}
+{{ if or .Params.usep5js $playTetris }}
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+{{ end }}
+
+{{ if $playTetris }}
+    {{ $cssPath := "css/2024-02-06-the-sinusoidal-tetris/tetris.css" }}
+    {{ $jsPath := "js/2024-02-06-the-sinusoidal-tetris/tetris.js" }}
+    {{ $css := resources.FromString $cssPath (readFile (add "static/" $cssPath)) | fingerprint }}
+    {{ $js := resources.FromString $jsPath (readFile (add "static/" $jsPath)) | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+    <script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}
 
 {{ range .Params.customJS }}
@@ -55,4 +65,34 @@ var sc_remove_link=1;
 {{ if .HasShortcode "image_compare" }}
     <link rel="stylesheet" href="{{ "css/image-compare.css" | relURL }}">
     <script src="{{ "js/image-compare.js" | relURL }}" defer></script>
+{{ end }}
+
+{{ $playXha := .HasShortcode "xen_hum_arch" }}
+{{ $guideXha := .HasShortcode "xha_piece_guide" }}
+{{ $replayXha := .HasShortcode "xha_replay" }}
+{{ $membranesXha := .HasShortcode "xha_membranes" }}
+{{ $openingsXha := .HasShortcode "xha_balanced_openings" }}
+{{ if or $playXha $guideXha $replayXha $membranesXha $openingsXha }}
+    {{ $assets := partial "xha-assets.html" . }}
+    <link rel="stylesheet" href="{{ index $assets "board.css" }}">
+    <script src="{{ index $assets "engine.js" }}" defer></script>
+    <script src="{{ index $assets "pieces.js" }}" defer></script>
+    {{ if $playXha }}
+        <script src="{{ index $assets "ai.js" }}" defer></script>
+    {{ end }}
+    <script src="{{ index $assets "board.js" }}" defer></script>
+    {{ if $guideXha }}
+        <script src="{{ index $assets "guide.js" }}" defer></script>
+    {{ end }}
+    {{ if or $replayXha $membranesXha $openingsXha }}
+        <script src="{{ index $assets "puzzle.js" }}" defer></script>
+        <script src="{{ index $assets "replay.js" }}" defer></script>
+    {{ end }}
+    {{ if $openingsXha }}
+        <script src="{{ index $assets "balanced-openings.js" }}" defer></script>
+    {{ end }}
+    {{ if $membranesXha }}
+        <link rel="stylesheet" href="{{ index $assets "membranes.css" }}">
+        <script src="{{ index $assets "membranes.js" }}" defer></script>
+    {{ end }}
 {{ end }}

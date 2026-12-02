@@ -1,0 +1,27 @@
+{
+  "title": "Apex from d4 to a5",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "d4": "K" },
+      "south": { "h8": "K", "h1": "A" }
+    }
+  },
+  "moves": "h1f3 d4c5 f3e5 c5b6 e5d7 b6a5 d7c5",
+  "tactic": {
+    "after": 0,
+    "mate": 4,
+    "notes": {
+      "0": "North starts on d4. Look for a check that leaves only squares on the c-file. South's Core can stay on h8.",
+      "1": "The Apex slides to f3 and gives a knight check. Its queen moves cover c3, d3, d5, e3 and e4, and a knight jump covers e5.",
+      "2": "North goes to c5. The Apex can cut off both c4 and c6 from the same square.",
+      "3": "The Apex jumps to e5, checks along the fifth rank and covers c4 and c6 with knight jumps. North has to move to b4 or b6.",
+      "4": "North goes to b6. Look for a knight check that sends it the rest of the way to the edge.",
+      "5": "From d7, the Apex gives a knight check and controls the seventh rank. Only a5 and a6 are open.",
+      "6": "North chooses a5. Find a check that also covers both a4 and a6.",
+      "7": "From c5, the Apex checks along the fifth rank. Its queen moves cover b4, b5 and b6, and its knight jumps cover a4 and a6."
+    }
+  }
+}

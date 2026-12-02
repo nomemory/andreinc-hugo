@@ -1,0 +1,43 @@
+{{- $id := printf "xha-guide-%s-%d" .Page.File.UniqueID .Ordinal -}}
+<section class="xha xha-guide" data-xha-guide aria-label="How the pieces move">
+  <div class="xha-guide-grid" data-guide-content hidden>
+    <div class="xha-guide-details">
+      <div class="xha-guide-pickers">
+        <div>
+          <label for="{{ $id }}-race">Race</label>
+          <select id="{{ $id }}-race" data-guide-race>
+            <option value="xen">Xen</option>
+            <option value="hum">Hum</option>
+            <option value="arch">Arch</option>
+          </select>
+        </div>
+        <div>
+          <label for="{{ $id }}-piece">Piece</label>
+          <select id="{{ $id }}-piece" data-guide-piece></select>
+        </div>
+        <div class="xha-guide-example" data-guide-example-field hidden>
+          <label for="{{ $id }}-example">Example</label>
+          <select id="{{ $id }}-example" data-guide-example></select>
+        </div>
+      </div>
+      <p data-guide-rules></p>
+      <p class="xha-guide-note" data-guide-note></p>
+      <div data-guide-choice-field hidden>
+        <label for="{{ $id }}-choice" data-guide-choice-label></label>
+        <select id="{{ $id }}-choice" data-guide-choice></select>
+      </div>
+    </div>
+    <div>
+      <div class="xha-board-wrap">
+        <canvas class="xha-canvas" width="800" height="800" role="img"></canvas>
+        <div class="xha-attempt" data-guide-targets role="group" aria-label="Example destinations" aria-describedby="{{ $id }}-status"></div>
+      </div>
+      <div class="xha-guide-footer">
+        <p id="{{ $id }}-status" data-guide-status role="status"></p>
+        <button type="button" data-guide-reset disabled>Reset example</button>
+      </div>
+    </div>
+  </div>
+  <p data-guide-error hidden>This browser cannot display the movement examples.</p>
+  <noscript><p>Enable JavaScript to try the piece movement examples.</p></noscript>
+</section>

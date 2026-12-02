@@ -1,0 +1,35 @@
+{
+  "title": "Two rooks on the b-file",
+  "start": {
+    "northRace": "xen",
+    "southRace": "hum",
+    "first": "south"
+  },
+  "moves": "b1c3 e8c8 d2d4 e6e5 d4e5 d6e5 e2e4 d7d6 g1f3 f7f6 f1e2 c7c6 b2b3 d8a5 b3b4 a5b4 c1d2 b4c5 d2e3 c5d7 e3c1 g7g6 e1g1 h7h5 a1b1 e8f7 a2a4 h8h6 h2h4 f6f5 g2g3 f7g7 e2c4 h6f6 f3g5 b8b6 d1d3 a8a6 c4a6 b6a6 c1a3 a6a5 a3b4 a5c5 a4a5 e7e6 f1d1 c5c7 b4a3 c8b8 b1b3 g8e8 d1b1 b8a8 c3a4 e8g8 a3c1 g8e8 b3b7 c7b7 d3a6 d7c8 a6c6 d6d5 a5a6 c8d6 b1b7 e8c8 c6b6 d6b5 b7a7 b5a7 b6b7",
+  "notes": {
+    "0": "Hum has the first move. Watch what happens to Xen’s Hiveheart after it castles on move one.",
+    "2": "Xen swaps its Hiveheart with the c8 Thorn. The pieces between them can stay exactly where they are.",
+    "15": "Hum offers the b-pawn to the Mantis. Once it takes, there’s no Hum pawn left on the b-file.",
+    "53": "The second rook comes to b1. The knight on c3 still blocks the queen’s route to a6.",
+    "55": "The knight goes to a4, opening that diagonal and covering b6. Hum will use both squares.",
+    "59": "The first rook takes the b7 Grub. The Springtail can take the rook, but then the queen gets in on a6.",
+    "67": "The second rook takes the Springtail on b7. The a6 pawn now guards the rook.",
+    "69": "The queen reaches b6. The Grub on a7 is sitting on the square Hum needs for its next check."
+  },
+  "tactic": {
+    "after": 70,
+    "mate": 2,
+    "notes": {
+      "0": "The Mantis has just jumped to b5. Can Hum use that to its advantage?",
+      "1": "The rook takes on a7 with check. Hum is offering its second rook, too.",
+      "2": "The Mantis’s knight jump to a7 is the only legal reply. It takes the rook and leaves b7 empty.",
+      "3": "The queen takes over b7. The pawn on a6 protects it, and the Mantis can’t move one square sideways."
+    }
+  },
+  "source": {
+    "file": "scripts/reports/2026-11-29-hum-cross-race-balanced-openings/games.json",
+    "opening": "HX1",
+    "branch": 0,
+    "game": 0
+  }
+}

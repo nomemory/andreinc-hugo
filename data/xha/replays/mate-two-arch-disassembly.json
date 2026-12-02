@@ -1,0 +1,23 @@
+{
+  "title": "A Link on the seventh",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "b8": "K" },
+      "south": { "b5": "K", "b7": "P", "e7": "E" }
+    }
+  },
+  "moves": "e7d6~r b8a7 b7b8a",
+  "tactic": {
+    "after": 0,
+    "mate": 2,
+    "notes": {
+      "0": "North's King is standing on the promotion square. How can Arch give check and keep a Rail on the seventh rank?",
+      "1": "Split the Engine, leaving the Rail on e7 and putting the Brace on d6. The Brace checks along the diagonal to b8.",
+      "2": "North has to go to a7. Promoting on b8 will also clear the Rail's line along the seventh rank.",
+      "3": "The Link promotes to an Apex and checks diagonally from b8. The Rail gives a second check along the seventh rank. Promoting to an Engine also mates, since Arch split its first one."
+    }
+  }
+}

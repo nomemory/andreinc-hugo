@@ -1,0 +1,27 @@
+{
+  "title": "The Springtail needs the corner",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "a7": "K" },
+      "south": { "a5": "K", "c5": "S" }
+    }
+  },
+  "moves": "c5c7 a7a8 a5b6 a8b8 c7c6 b8a8 c6c8",
+  "tactic": {
+    "after": 0,
+    "mate": 4,
+    "notes": {
+      "0": "The Springtail can give check from two squares away. Start by making North choose between a8 and b8.",
+      "1": "The Springtail jumps to c7 and checks a7 across b7. South's Hiveheart covers a6 and b6.",
+      "2": "North takes a8, which holds out a turn longer than b8.",
+      "3": "South's Hiveheart takes b6 to guard a7 and b7 for the rest of the line.",
+      "4": "North goes to b8. Moving the Springtail off c7 can leave a8 as the only legal reply.",
+      "5": "The Springtail drops to c6 and still covers c7 and c8. The Hiveheart keeps the exits on the seventh rank closed.",
+      "6": "North has to return to a8. The Springtail can reach the eighth rank in one move.",
+      "7": "From c8 the Springtail jumps over b8 to give check on a8 and covers b8 with its one-square step. The Hiveheart takes care of a7 and b7."
+    }
+  }
+}

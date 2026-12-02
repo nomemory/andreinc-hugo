@@ -1,0 +1,27 @@
+{
+  "title": "The Grub on c5",
+  "start": {
+    "northRace": "xen",
+    "southRace": "hum",
+    "first": "north"
+  },
+  "moves": "e8c8 c2c4 b8b6 e2e4 e6e5 b1c3 e7e6 h2h4 c8b8 g2g3 h8h6 a2a3 f7f5 d2d3 d8f6 c1g5 f6h5 f1e2 h5g6 b2b4 f5f4 g3f4 e5f4 g5h6 g7h6 g1f3 b6c6 d3d4 c6c8 h1g1 g6f7 d1b3 h6h5 e1c1 a7a6 b4b5 a6b5 c4b5 b7b6 c1b2 g8g6 f3g5 f7g8 e2h5 e6e5 c3d5 f8g7 b3c3 e5d4 d1d4 b8b7 h5e2 c7c5 b5c6 d7c6 e2c4 c6c5 g5f3 c5d4 f3d4 c8c6 b2a2 g8e6 g1d1 e6c5 c4b5 g6g4 f2f3 g4g3 h4h5 g3e3 d5e3 f4e3 a2b1 a8a6 h5h6 g7f6 d1d3 e3e2 c3d2 e2e1t d2e1 f6d4 d3c3 c5e6 e1c1 d6d5 c3d3 d4d3 b5d3 e6c5 c1c5 c6c5 e4d5 e8f8 d5d6 a6c6 d3h7 f8h6 h7e4 b7c8 e4c6 c5c6 b1c2 h6e3 f3f4 c6c4 c2d1 c8d7 d1e1 e3f4 e1e2 f4d6 e2d3 d6a3 d3c4 a3c5 c4d3 c5f2 d3e4 d7e6 e4f4 f2d4 f4f3 e6f5 f3g2 f5g4 g2f1 g4f3 f1e1 d4c3 e1d1 f3e3 d1c1 c3b3 c1b1 e3d2 b1a1 d2c3 a1b1 b3b2",
+  "tactic": {
+    "after": 53,
+    "plies": 2,
+    "goal": {
+      "checks": [
+        "check"
+      ]
+    },
+    "notes": {
+      "0": "Xen has just advanced its c7 Grub two squares. Can Hum give check?",
+      "1": "The pawn moves from b5 to the empty c6 square and takes the Grub on c5 en passant. From c6 it checks the Hiveheart on b7.",
+      "2": "The d7 Grub takes the checking pawn. If Hum had waited a turn, the en passant capture would have expired."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-baseline-depth-sweep/runs/d8-hum-xen-29.json",
+    "gameId": 3
+  }
+}

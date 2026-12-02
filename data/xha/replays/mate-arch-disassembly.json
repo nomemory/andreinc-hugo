@@ -1,0 +1,21 @@
+{
+  "title": "An Engine on f8",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "c8": "R", "d8": "K", "e8": "R" },
+      "south": { "d6": "K", "f8": "E" }
+    }
+  },
+  "moves": "f8e7~r",
+  "tactic": {
+    "after": 0,
+    "mate": 1,
+    "notes": {
+      "0": "An Engine on e7 could give check, but the rook on e8 could take it. How can Arch keep that rook pinned?",
+      "1": "Split the Engine, leaving the Rail on f8 and putting the Brace on e7. The Brace checks d8. Taking it would expose the King to the Rail on f8."
+    }
+  }
+}

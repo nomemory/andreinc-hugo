@@ -1,0 +1,37 @@
+{
+  "title": "A new Apex",
+  "start": {
+    "northRace": "arch",
+    "southRace": "hum",
+    "first": "south"
+  },
+  "moves": "e2e3 e6e5 c2c4 f7f5 h2h4 e7e6 d2d4 a8c8+ b1c3 c7c5 d4e5 c8b8 e3e4 d6e5 d1h5 g7g6 h5e2 f5f4 b2b3 f8e7 c1b2 e8g8 e1c1 d7d6 g1f3 d8c7 c1b1 a7a6 h4h5 b8e8 h5g6 e8g6 h1h3 g6g7~r g2g3 f4g3 h3g3 g6g3 f2g3 g7f8+ e2g2 c7d7 f1e2 f8g7 g2h3 e7f6 c3d5 e6d5 h3d7 g7d7 d1d5 d7g4 d5d6 g4e4 b1c1 e4e2 d6f6 e2f1 c1d2 f1f2 d2c1 e5e4 f3g5 f2e3 c1d1 e3g5 f6d6 g5g3 d6d5 h7h5 b2a3 h5h4 a3c5 h4h3 d5d8 g8f7 d8d7 f7g6 d7d6 g6f5 d6d7 h3h2 d7h7 g3h3~r h7f7 f5g6 d1c2 h2h1a c5g1 h1g1 f7f6 g6f6 a2a3 g1e3 c2b1 e3b3",
+  "notes": {
+    "0": "Hum plays first. Watch the pieces on the h-file as the game opens up.",
+    "8": "The a8 Rail crosses b8 to meet the c8 Brace. Arch gets an Engine without moving either piece off the back rank first.",
+    "15": "With f7 empty, the queen checks along h5–g6–f7–e8. Arch can block with the g-Link.",
+    "34": "The Engine splits. The Rail stays on g6 to contest the g-file, and the Brace goes to g7.",
+    "40": "The g6 Rail has been traded off. Its former Brace partner assembles again, this time with the Rail on f8.",
+    "47": "Hum offers a knight on d5. When the e6 Link takes it, the queen gets a clear diagonal from h3 to the Apex on d7.",
+    "50": "The Engine recaptures along the seventh rank. Arch can only have one Apex at a time, so losing it makes an Apex promotion available.",
+    "84": "Another split leaves a Rail on g3 and a Brace on h3. The two pieces cover g2 as the h-Link gets ready to promote.",
+    "88": "The h-Link reaches h1 and becomes Arch’s new Apex.",
+    "91": "Hum checks from f6. The Rook is unprotected, but the check is still something Arch has to answer."
+  },
+  "tactic": {
+    "after": 91,
+    "mate": 3,
+    "notes": {
+      "0": "Arch is in check. The first move has to get the Core out of it.",
+      "1": "Take the Rook. This is the only reply that still forces mate in three.",
+      "3": "The Apex uses a knight jump from g1 to e3 and gives check. The King on c2 can go to b1 or b2.",
+      "5": "From b3 the Apex checks down the b-file and covers a2 and c2 diagonally. Its knight jumps take away a1 and c1."
+    }
+  },
+  "source": {
+    "file": "scripts/reports/2026-11-29-hum-cross-race-balanced-openings/games.json",
+    "opening": "HA3",
+    "branch": 0,
+    "game": 0
+  }
+}

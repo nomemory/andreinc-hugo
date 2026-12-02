@@ -1,0 +1,31 @@
+{
+  "title": "Checks on the third rank",
+  "start": {
+    "northRace": "arch",
+    "southRace": "xen",
+    "first": "south"
+  },
+  "moves": "d1c3 b7b6 e1c1 f7f6 b1b3 e8f7 h1h3 h8f8+ e3e4 f7g8 e2e3 c7c5 f2f4 a7a6 a2a3 c8b7 g2g4 b6b5 e1e2 b7c6 d3d4 c5c4 b3b4 d8b7 a3a4 c6e4 a1a3 d6d5 a4a5 b7c7 c1b1 d7d6 b4b6 f8e8 f4f5 e6f5 d2d3 e4d3 c2d3 f5g4 e2g4 e8g6 g1g3 c4d3 h3f3 d3d2 f3d3 g6h6~b g4d1 h6h2 a3b3 h2h1 g3g1 h1h2 b1a2 g8f8 d3d2 g6h5 d1c2 h5g6 b3d3 a8c8 c3b4 c7d7 c2d1 c8c4 b4a6 c4a4 d1a4 b5a4 g1e1 h2h1 f1f2 f8g8 f2e2 g6h5 e2f2 h1h2 f2g1 h2h5+ a6b5 d7c8 b5a4 h5f7 g1g2 h7h5 b2b3 f7g6~b g2f1 f7e8 a4c3 e8f7 c3b4 g6g3 d2f2 g3g6 f2f3 f7e6 d3d5 g6g5 d5b5 h5h4 a5a6 h4h3 b6c6 c8a8 f3f2 e6d7 b5b7 d7c6 b4c6 a8c8 f1c4 d6d5 c6d7 c8d6 d7c5 d6f5 c5d3 f5g4 c4c3 e7e5 f2f1 e5d4 c3d4 g4c8 a2b1 g5g4 d4c5 g4g5 b7b6 h3h2 b6c6 c8d8 b3b4 g8h8 c5d6 d5d4 f1h1 d4e3 h1h2 d8f7 c6e6 f7d8 h2h4 d8c8 e6c6 c8e8 h4f4 e3e2 f4e4 e8h5 b1c2 g5d5 d3f4 h5h4 e1e2 d5d6 f4d6 f6f5 d6e5 h4e7 c6c5 f5e4 e2e4 e7c8 e5f7 h8h7 f7c4 c8d7 c5c3 d7a4 c3b3 a4a1 c2d2 a1g1 c4d3 h7g8 d2c3 g1a1 b3b2 a1d1 c3c4 g7g5 b2b3 g5g4 a6a7 d1g1 d3c5 g1f1 c4d5 g4g3 a7a8t g3g2 a8a7 f1f6 d5c4 g2g1e c5e6 f6e6 e4e6 g1a7 e6e5 g8f7 e5c5 f7e6 b4b5 a7a4 c4c3 e6d6 c5c6 d6d5 b3d3 d5e5 c6c5 e5f4 c5d5 f4g4 d3d4 g4g3 d4d6 g3f2 b5b6 f2e2 d5c5 a4a3 c3d4 e2d2 d6c6 d2c2 c5c7 a3d3 d4e5 d3e3 e5d6 e3d4 d6e6 d4g4 e6d6 g4g3 d6c5 g3e5 c5b4 e5c3 b4b5 c3b3 b5a5 b3a3~b a5b5 a3b3+ b5a5 b3a3~b a5b5 a3b3+",
+  "tactic": {
+    "after": 249,
+    "plies": 5,
+    "goal": {
+      "checks": [
+        "assembly",
+        "disassembly"
+      ]
+    },
+    "notes": {
+      "0": "Can Arch assemble an Engine with check, then split it to give another check?",
+      "1": "The Rail moves onto the Brace on b3. The Engine now checks the Hiveheart on the b-file.",
+      "2": "The Hiveheart steps to a5. Which piece could check it on the a-file?",
+      "3": "Leave the Brace on b3 and put the Rail on a3. The new Rail gives check up the a-file.",
+      "4": "The Hiveheart goes back to b5 and the same Rail and Brace can assemble again.",
+      "5": "The Engine checks from b3 again. This is the third time the position has occurred, so the game draws."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-depth14-full-matched/runs/d14-xen-arch-24.json",
+    "gameId": 9
+  }
+}

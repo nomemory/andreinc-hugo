@@ -31,6 +31,15 @@
     color: var(--text-color);
   }
 
+  body.arcade-game {
+    --arcade-gutter: clamp(0.5rem, 2vmin, 1rem);
+    --arcade-height: calc(100dvh - 2 * var(--arcade-gutter));
+    box-sizing: border-box;
+    max-width: 54rem;
+    min-height: 100dvh;
+    padding: var(--arcade-gutter);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-main);
     color: var(--heading-color);

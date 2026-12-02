@@ -28,6 +28,8 @@ Whether you are looking for a fresh challenge or revisiting classic techniques, 
 
 {{< olympiad_problem id="p00183" >}}
 
+{{< olympiad_problem id="p00218" >}}
+
 {{< olympiad_problem id="p00217" >}}
 
 {{< olympiad_problem id="p00213" >}}
@@ -47,6 +49,8 @@ Whether you are looking for a fresh challenge or revisiting classic techniques, 
 {{< olympiad_problem id="p00216" >}}
 
 {{< olympiad_problem id="p00189" >}}
+
+{{< olympiad_problem id="p00219" >}}
 
 {{< olympiad_problem id="p00190" >}}
 
@@ -75,6 +79,8 @@ Whether you are looking for a fresh challenge or revisiting classic techniques, 
 {{< olympiad_problem id="p00202" >}}
 
 {{< olympiad_problem id="p00203" >}}
+
+{{< olympiad_problem id="p00220" >}}
 
 {{< olympiad_problem id="p00204" >}}
 

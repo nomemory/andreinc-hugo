@@ -1,0 +1,21 @@
+{
+  "title": "A Rail and a Brace",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "a8": "K" },
+      "south": { "a6": "K", "c1": "R", "c8": "B" }
+    }
+  },
+  "moves": "c1c8+",
+  "tactic": {
+    "after": 0,
+    "mate": 1,
+    "notes": {
+      "0": "South's Core already covers a7 and b7. The Brace is standing where the Rail could give check.",
+      "1": "Select the Rail on c1 and then the Brace on c8. They assemble into an Engine on c8, which checks a8 along the rank and covers b8."
+    }
+  }
+}

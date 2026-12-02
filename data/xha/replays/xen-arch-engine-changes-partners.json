@@ -1,0 +1,46 @@
+{
+  "title": "An Engine changes partners",
+  "start": {
+    "northRace": "xen",
+    "southRace": "arch",
+    "first": "south"
+  },
+  "moves": "e3e4 f7f5 e4f5 e6f5 a1c1+ e7e6 e2e3 d8c6 a2a3 g8g6 b2b4 a7a6 c2c4 e8f8 f2f3 f8g8 d1f2 b7b5 f1e2 c8b7 e1g1 h8h6 c1b2~r c6e7 e2f1+ a8c8 f2e2 g6f6 h2h3 e8g6 e2c3 b8b6 f1e1 e6e5 c3e2 f6e6 e1f1 b6b8 a3a4 b8b6 a4b5 a6b5 b2c3 f5f4 e3f4 e7f5 f4e5 f5d3 e2d3 g6d3 f1d3 b5c4 d3c4 d6e5 c3e5 c8c6 c4a2 c6d6 e5c3 d6d5 c1a1 h6f6 a2c4 h7h6 a1a4 b6d6 g1h2 d6b6 c4a2 b6b8 a4a5 d5f5 c3d4 b8b6 d4e3 b7c6 a5c5 c6d6 h2h1 f5e5 a2b1 e5e3 d2e3 c7c6 h1g1 b6b5 c5c4 d6e7 c4d4 d7d5 g1f1 f6f8 h3h4 h6h5 g2g3 f8f6 f1g2 e6e5 b1a1~r e5e3 a1d4+ e3e2 g2g1 e2c2 d4e5 e7f7 b1a1 b5b4 a1a7 b4c4 a7f7 f6f7 e5e8 f7f8 e8e6 g8h8 e6f5 f8f6 f5h5 h8g8 h5e8 f6f8 e8e6 g8h8 g3g4 f8f6 e6e8 h8h7 h4h5 c4d4 g4g5 d4d6 g5f6 d6f6 e8c6 c2e2 c6d5 h7h6 d5d3 e2e1 g1f2 e1c1 d3d2 h6h5 d2c1 h5g6 f2e3 f6e6 e3d4 e6f6 c1c6 g6f7 d4e5 f7g6 f3f4 g6f7 c6d7~b f7g8 f4f5 g8h8 c6d7+ h8h7 d7e8 f6h6 e8f8~b h6h4 e8g6 h7h6 f8e8 h6g5 g6e8+ g5g4 e8g6 g4f3 g6g7 h4f4 g7b7 f3e2 e5f4 e2d2 f5f6 d2c1 f6f7 c1d2 f7f8a d2c1 f8e6 c1d2 e6e3",
+  "notes": {
+    "0": "Arch keeps changing which Rail and Brace make up its Engine. What does it get each time it splits? This game stays within one pawn of even for 74 consecutive depth-14 evaluations after the opening, from moves 21 through 57. See if you can tell which split gives Arch a new attack instead of just a different piece on the same square.",
+    "5": "Arch assembles on c1 after the first exchange in the centre. Both of these pieces started on the back rank. The other Rail and Brace will see some use too, once the first Engine has split.",
+    "14": "Xen chooses the f8 Thorn for its swap and can step to g8 later. The other Thorn stays on c8. Watch it head for b7, where it looks down the long diagonal toward f3.",
+    "23": "The Engine lets its Brace step to b2 and leaves the Rail on c1. Moving the intact Engine to b1 was just as plausible in the engine's search, but it would keep the same two pieces tied up. Now the b2 Brace has a diagonal and Arch can assemble on the other side.",
+    "25": "The e2 Brace meets the f1 Rail. An h3 move was also possible here, but it would give Xen a turn to push e5 while Arch still had separate pieces on f1 and e2. The two parts from the first split are still on c1 and b2.",
+    "41": "Arch accepts an exchange on b5. Developing the Brace to c3 first also works, but gives Xen time to take on a4. In the game Xen's a6 Grub takes back on b5, where it can later capture the c4 Link.",
+    "48": "The Mantis takes on d3 along the diagonal. Recapturing with the Apex looks natural until you see the Thorn on g6: it can take the Apex along that same diagonal. Retreating the Apex to d1 costs the Engine on f1 in the engine's line. Arch goes through with the exchange and lets the Engine recapture on d3.",
+    "55": "The Engine can take the c4 Grub because it has arrived on d3. The Brace on c3 then takes on e5. Arch has lost the Apex and Xen has lost the Mantis, but both still have ways to get at the opposing Core or Hiveheart.",
+    "78": "The Thorn steps from c6 to d6 and checks on the diagonal down to h2. Just retreating the Hiveheart to f7 gives the c5 Rail a chance to take the Thorn. The check saves the Thorn with tempo and gives the Springtail a chance to go after the Brace on e3.",
+    "83": "The Springtail has gone for the Brace. This time it isn't an assembly that changes the pieces on the board. The d2 Link takes on e3, leaving Arch with an Engine and a Rail. That Rail is going to be the new partner for the Brace inside the Engine.",
+    "99": "The b1 Engine splits and puts the Brace on a1. Compare moving the whole Engine to a1. The engine found that roughly equal too, but it doesn't open a diagonal from a1 to another Rail. The split does.",
+    "101": "The Brace crosses b2 and c3 and assembles with the Rail on d4. Arch could move the Core to f2 first, but then the Springtail gets time to return to e5. Moving the d4 Rail away would also break up the assembly. From d4 the new Engine can go to e5 and take over the e-file.",
+    "111": "The Rail takes Xen's last Thorn. The Springtail takes back, but if the Hiveheart takes instead, Ee5×h5+ gives check along h5–g6–f7. A quieter Ra7–e7 lets Xen move the g-Grub in one engine line. Arch chooses to give up the Rail and play for checks with the Engine.",
+    "113": "Check from e8 means the Springtail has to deal with the back rank. Taking on h5 immediately was about as good in the search, but it would let the d5 Grub advance to d4. The check buys a turn before Xen can push that Grub.",
+    "123": "Arch checks along e6–f7–g8. The Hiveheart goes to h8, and Arch can start advancing the g-Link. Compare moving the Engine to d7 instead. Xen gets d5–d4 without answering a check, and that gives its Springtails something to support.",
+    "133": "The g-Link takes the Springtail on f6. A check with g6 is tempting, but then the Hiveheart gets out to h6 and Arch still has a Springtail to deal with. After the capture in the game, Xen takes back, and the Engine has time to take the c6 and d5 Grubs.",
+    "145": "The Engine takes the Springtail on c1. Arch has one Link left. Keep an eye on the f-file from now on. That one Link will do more for Arch than another dozen checks with the Engine alone.",
+    "157": "This split gives check. The new Rail on d7 checks along the seventh rank and the Brace on c6 protects it. A straightforward check with the Engine on d5 also works, but it keeps the two pieces together. The game shows how the Rail can give the check and become an Engine again after the f-Link advances.",
+    "165": "The Engine splits again, putting the Rail on f8 and keeping the Brace on e8. Now the Brace can give a diagonal check from g6. The Rail goes back to e8 and the same Brace meets it there. Watch how far the Hiveheart has had to travel while all this is going on.",
+    "173": "Reassembled, the Engine slides to g6 and checks down the file. It can now take the g7 Grub. At this point the roles have switched. Arch's Core can come forward while Xen's last Springtail is trying to keep the Core away from the f-Link.",
+    "179": "The Core takes that Springtail on f4. The Engine could try another check, but the capture removes the last piece that can interfere with the f-Link. The Core can stay behind it as it moves up, while the Engine cuts off the seventh rank."
+  },
+  "tactic": {
+    "after": 184,
+    "mate": 3,
+    "notes": {
+      "0": "The f-Link is one square from promoting. The Engine can give check from b2 first, but the engine's search gives Xen another turn that way. What can the new piece do right away?",
+      "1": "Promote to an Apex. The Hiveheart goes to c1, where a diagonal check looks like the obvious next move.",
+      "3": "Ae6 is quiet and keeps mate in two. Aa3+ also keeps mate in two here, with Hd1 and then Ac3#. The game chooses e6 so the Apex can slide down to e3 after the Hiveheart returns to d2.",
+      "5": "From e3 the Apex checks on the diagonal, covers c2 and d1 with Knight jumps, and takes away the squares on the third rank and e-file. Arch's Core on f4 protects it from capture."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-depth14-full-matched/runs/d14-xen-arch-07.json",
+    "gameId": 10
+  }
+}

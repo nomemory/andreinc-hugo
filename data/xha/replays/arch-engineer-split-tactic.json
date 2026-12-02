@@ -1,0 +1,28 @@
+{
+  "title": "The Engine on d2",
+  "start": {
+    "northRace": "arch",
+    "southRace": "hum",
+    "first": "north"
+  },
+  "moves": "a8c8+ d2d4 e6e5 e2e4 c7c6 d4e5 d6e5 c1e3 e7e6 g1f3 d8f6 f1d3 d7d5 b1d2 f6g6 e1g1 d5d4 e3g5 f7f6 g5h4 f8e7 h4g3 a7a6 h2h3 e8g8 a2a4 c8d8 d2c4 e7b4 a4a5 d8e7 d1c1 f8d8 f1d1 g6h5 c2c3 d4c3 b2c3 b4c5 c4e3 h5f7 c1d2 e7e8~r d2e2 c5e7+ f3d2 c6c5 d2c4 e8b5 e2f3 f7e8 d3c2 h7h6 d1d8 e8d8 a1d1 d8c6 f3e2 c6e8 e2f3 e8c7 c4b6 e7e8 e3c4 g8h7 c4d6 e8g6 c3c4 b5c6 f3a3 g6h5 d1d2 h5g5 d2d1 c7e7 h3h4 g5g4 d1d2 g4f4~r d2d3 f6f5 e4f5 e5e4 f5f6 e7f6 d3d1 h7g8 d6e4 c6e4 b6d7 f6h5 a3c5 h5c5 d7c5 e4c2 d1d8 g8h7 c5e6 f4g3 f2g3 g4g3 h4h5 g3c3 d8d7 c3c2+ d7g7 h7h8 g7b7 c2d1 g1f2 d1d2 f2f3 d2e3~b f3g4 e3e6 b7b6 e6e4 g4f3 e4f4 f3e2 d2f4+ e2d3 f4f5 d3d4 f5a5 b6h6 h8g7 h6g6 g7f7 d4d3 a5f5 d3c3 f5f6~r c3b3 f5h5 g6g3 h5e5 g3c3 f6e5+ c4c5 e5d5 b3c2 f7e7 g2g4 e7d7 c2c1 d7c6 c3a3 a6a5 a3e3 d5c5 c1d2 a5a4 g4g5 a4a3 e3e4 c5d5 d2e3 a3a2 e4a4 d5b3 e3d2 b3a4 d2e2 a4e4 e2f2 a2a1a g5g6 a1e1",
+  "tactic": {
+    "after": 112,
+    "plies": 3,
+    "goal": {
+      "capture": "N",
+      "turns": 2,
+      "firstCheck": true
+    },
+    "notes": {
+      "0": "Can Arch give check and take the knight on e6 within two moves? Look at what the Engine can do from d2.",
+      "1": "Leave the Brace on d2 and put the Rail on e3. The Rail checks along the third rank, and the Brace protects it from the King.",
+      "2": "The King goes to g4. The other legal replies are f4 and f2, and neither saves the knight.",
+      "3": "The Rail takes the knight up the e-file. The split gave Arch both the checking Rail and the Brace it needed to protect it."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-depth14-full-matched/runs/d14-hum-arch-09.json",
+    "gameId": 7
+  }
+}

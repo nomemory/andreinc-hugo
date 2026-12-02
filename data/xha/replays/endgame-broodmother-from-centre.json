@@ -1,0 +1,39 @@
+{
+  "title": "Mantis from d4 to a8",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "d4": "K" },
+      "south": { "e2": "K", "f4": "M" }
+    }
+  },
+  "moves": "e2f3 d4c5 f3e4 c5c4 f4d5 c4c5 e4e5 c5b5 e5d4 b5a5 d4c4 a5a6 c4b4 a6a7 b4a5 a7b8 a5b6 b8c8 d5e6 c8b8 b6a6 b8a8 e6c7",
+  "notes": {
+    "0": "North starts on d4. Leave the Mantis on f4 for now. It covers d3 and d5, giving South's Hiveheart a chance to close the squares to the east.",
+    "1": "From f3, South's Hiveheart covers e3 and e4. The Mantis covers e5 along a diagonal, so all three of North's replies are on the c-file.",
+    "3": "The Hiveheart steps to e4, keeping d3, d4 and d5 closed while it gets close enough to protect the Mantis on d5.",
+    "4": "North comes back to c4. The Mantis can check there and take away both b4 and b6.",
+    "5": "The Mantis jumps to d5 and checks c4 along the diagonal. Its knight jumps cover b4 and b6, leaving b5 and c5 open.",
+    "7": "From e5, the Hiveheart covers d4 and d6 and keeps the Mantis protected. The Mantis covers c4 and c6, and North's only reply is b5.",
+    "9": "Follow to d4. The Hiveheart guards c4 and c5, and the Mantis guards c6. North has to head for the a-file.",
+    "10": "North reaches the edge on a5. The Mantis can stay on d5 while the Hiveheart walks closer.",
+    "11": "From c4, the Hiveheart covers b4 and b5. The Mantis still covers b6, leaving a4 and a6.",
+    "13": "The Hiveheart steps to b4 to cut off a5. The Mantis has b6 and b7 covered, so North goes up to a7.",
+    "15": "From a5, the Hiveheart covers a6 and b6. The Mantis's diagonal through b7 also covers a8, leaving b8 as the only exit."
+  },
+  "tactic": {
+    "after": 16,
+    "mate": 4,
+    "notes": {
+      "0": "North has reached b8. Can you make it come back to the corner on a8?",
+      "1": "South's Hiveheart closes a7, b7 and c7. The Mantis still covers a8, so North has to go to c8.",
+      "2": "North is on c8. Look for a check that takes away d8 and opens up a8 for later.",
+      "3": "The Mantis slides to e6. Its diagonal gives check on c8, and its knight jump covers d8. North has to go back to b8.",
+      "5": "South's Hiveheart steps to a6, keeping a7 and b7 under control. The Mantis covers c7 and c8, so a8 is North's only move.",
+      "6": "North is in the corner. The Mantis needs to give check and cover b8 at the same time.",
+      "7": "From c7, the Mantis checks a8 with a knight jump and covers b8 on the diagonal. South's Hiveheart covers a7 and b7."
+    }
+  }
+}

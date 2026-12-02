@@ -1,0 +1,25 @@
+{
+  "title": "Two Rails on the c-file",
+  "start": {
+    "northRace": "xen",
+    "southRace": "arch",
+    "first": "south"
+  },
+  "moves": "a1c1+ e8c8 c2c4 d8c6 d1c3 b8b6 d3d4 f7f6 a2a3 b6a6 c1c2 d6d5 e3e4 d5c4 c3c4 d7d5 c4c5 c8b8 e2e3 a6a5 c5c3 d5e4 b2b4 a5b5 f1c4 e8d7 c2b2 a8a6 e1g1 a6b6 b2a2 b5d5 f1b1 d5d3 c3c1 d3d5 b1b3 f8e8 b3c3 f6f5 d2d3 e4d3 c4d3 c6d8 c1d2 d5d3 c3d3 h8h6 a2b1 d8f7 f2f3 g7g5 e3e4 g8g6 e4e5 b6b5 d2c3 b5d5 d3d1 f7d8 b1c2~r d7b5 a3a4 b5b6 a4a5 b6b5 c2b3 a7a6 b1b3+ d8c6 d1d2 b5a4 b3c4~b c6b5 c3c2 b5a3 c2a2 e8b5 d2c2 a4b4 c4c7 d5d4 c7c8 b8a7 b3e6 d4d2 a2d5 b4a5 d5b7 a7b7 e6c8+ b7a7 c8b7~b a7a8 c2c8+",
+  "tactic": {
+    "after": 90,
+    "mate": 3,
+    "notes": {
+      "0": "There is a Rail at each end of the c-file. How can Arch use the Brace on e6 to start checking?",
+      "1": "The Brace slides onto the Rail on c8. The assembled Engine checks b7 along the diagonal.",
+      "2": "Xen goes to a7. The Engine can give check again if the Rail reaches b7 while the Brace stays on c8.",
+      "3": "Arch splits the Engine. The new Rail on b7 checks a7, and the Brace protects it from c8.",
+      "4": "The Hiveheart has only a8. There is still another Arch Rail on c2. The c-file is clear all the way to the Brace.",
+      "5": "The second Rail assembles with the Brace on c8. The new Engine checks along the eighth rank, while the Rail on b7 takes away a7 and b8."
+    }
+  },
+  "source": {
+    "file": "scripts/reports/2026-11-29-native-arch-only-centre-depth12-200/merged/xen-arch.json",
+    "gameId": 450
+  }
+}

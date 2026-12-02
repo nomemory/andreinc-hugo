@@ -1,0 +1,32 @@
+{
+  "title": "The Engine leaves room for its Core",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south",
+    "position": {
+      "north": { "b5": "K" },
+      "south": { "a2": "K", "d2": "E" }
+    }
+  },
+  "moves": "d2d6 b5c4 a2b2 c4b5 b2c3 b5a5 c3c4 a5a4 d6b4",
+  "notes": {
+    "0": "The Engine can cut off the top and right of the board while South's Core makes its way up.",
+    "1": "From d6, the Engine fences off the sixth rank and the d-file. Its diagonal also covers c5 and b4.",
+    "2": "North goes to c4, where it can still stay two files from the edge.",
+    "3": "South's Core steps to b2 and takes away a3, b3 and c3.",
+    "4": "North returns to b5. South's Core can come closer while the Engine holds the same squares."
+  },
+  "tactic": {
+    "after": 4,
+    "mate": 3,
+    "notes": {
+      "0": "Bring South's Core up to help. The Engine already covers the sixth rank.",
+      "1": "South's Core takes b4 and c4 away. With the Engine still covering b6 and c5, North has to move to the edge.",
+      "2": "North is on a5. Leave it a legal move while you bring the Core up one more rank.",
+      "3": "The Core now covers b3, b4 and b5. The Engine covers a6 and b6, leaving a4 open.",
+      "4": "North steps to a4. The Engine can now give check on the fourth rank.",
+      "5": "The Engine checks from b4 and covers a3 and a5 on the diagonals. South's Core guards b3 and b5 and protects the Engine."
+    }
+  }
+}

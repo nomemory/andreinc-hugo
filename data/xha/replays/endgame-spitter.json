@@ -1,0 +1,25 @@
+{
+  "title": "The Thorn mates along the edge",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "a5": "K" },
+      "south": { "b3": "K", "a7": "T" }
+    }
+  },
+  "moves": "b3c4 a5a4 a7c5 a4a5 c5b5",
+  "tactic": {
+    "after": 0,
+    "mate": 3,
+    "notes": {
+      "0": "Look at b5. If the Thorn can give check from there, South's Hiveheart needs to be close enough to protect it.",
+      "1": "The Hiveheart takes control of b4 and b5. The Thorn on a7 covers a6 with a step and b6 along the diagonal.",
+      "2": "North has to go to a4. Can the Thorn take away a3 without letting North back toward the center?",
+      "3": "The Thorn slides to c5, covering a3 on the diagonal and leaving a5 open.",
+      "4": "North returns to a5. Now the Thorn can step in beside it.",
+      "5": "The Thorn checks from b5. It covers a4 and a6 diagonally and b6 with a step. South's Hiveheart guards b4 and protects the Thorn."
+    }
+  }
+}

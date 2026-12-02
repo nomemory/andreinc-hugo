@@ -1,0 +1,201 @@
+{{- $id := printf "xha-%s-%d" .Page.File.UniqueID .Ordinal -}}
+{{- $assets := partial "xha-assets.html" .Page -}}
+{{- $keyboard := "Use the arrow keys to choose a square, Enter to select or move, and Escape to cancel." -}}
+{{- $races := slice
+  (dict "id" "xen" "name" "Xen" "piece" "M" "summary" "Supported Grubs")
+  (dict "id" "hum" "name" "Hum" "piece" "Q" "summary" "Classic chess")
+  (dict "id" "arch" "name" "Arch" "piece" "A" "summary" "Engine assembly")
+-}}
+<section class="xha xha-game" data-xha data-ai-worker="{{ index $assets "worker.js" }}" aria-label="Play Xen, Hum, Arch">
+  <form class="xha-setup" data-setup hidden>
+    <header class="xha-setup-heading">
+      <h3 data-setup-title tabindex="-1">Xen · Hum · Arch</h3>
+      <p>Choose an army for each side.</p>
+    </header>
+    {{ range $side := slice "north" "south" }}
+      {{ $default := cond (eq $side "north") "xen" "hum" }}
+      <fieldset class="xha-army xha-{{ $side }}">
+        <legend>{{ $side | title }} army</legend>
+        <div class="xha-races">
+          {{ range $races }}
+            {{ $raceID := printf "%s-%s-%s" $id $side .id }}
+            <div class="xha-race-option" data-race="{{ .id }}">
+              <input type="radio" id="{{ $raceID }}" name="{{ $side }}Race" value="{{ .id }}"{{ if eq .id $default }} checked{{ end }}>
+              <label for="{{ $raceID }}">
+                <canvas width="112" height="96" data-race-art="{{ .id }}" data-type="{{ .piece }}" aria-hidden="true"></canvas>
+                <strong>{{ .name }}</strong>
+                <span>{{ .summary }}</span>
+              </label>
+            </div>
+          {{ end }}
+        </div>
+      </fieldset>
+    {{ end }}
+    <div class="xha-match">
+      <div>
+        <label for="{{ $id }}-mode">Players</label>
+        <select id="{{ $id }}-mode" name="mode">
+          <option value="computer">Play computer</option><option value="local">Two players</option><option value="watch">Watch computers</option>
+        </select>
+      </div>
+      <div data-human-field>
+        <label for="{{ $id }}-human">Your side</label>
+        <select id="{{ $id }}-human" name="humanSide"><option value="south">South</option><option value="north">North</option></select>
+      </div>
+      <div data-level-field>
+        <label for="{{ $id }}-level">Difficulty</label>
+        <select id="{{ $id }}-level" name="level">
+          <option value="beginner">Beginner</option><option value="easy">Easy</option><option value="normal" selected>Normal</option>
+          <option value="advanced">Advanced</option><option value="hard">Hard</option><option value="expert">Expert</option>
+        </select>
+      </div>
+      <div>
+        <label for="{{ $id }}-first">First move</label>
+        <select id="{{ $id }}-first" name="first"><option value="south">South</option><option value="north">North</option></select>
+      </div>
+    </div>
+    <div class="xha-start">
+      <button type="button" data-resume hidden>Resume match</button>
+      <button type="submit" class="xha-primary" data-start>Start match</button>
+    </div>
+  </form>
+
+  <div data-match hidden>
+    <header class="xha-match-heading">
+      <div>
+        <h3 data-matchup>Xen vs. Hum</h3>
+        <p data-mode-label>Computer opponent · Normal</p>
+      </div>
+      <div class="xha-match-actions" role="group" aria-label="Match menu">
+        <button type="button" data-match-setup aria-label="Match setup" title="Match setup"><span aria-hidden="true">≡</span></button>
+        <button type="button" data-open-settings aria-haspopup="dialog" aria-label="Settings" title="Settings"><span aria-hidden="true">⚙︎</span></button>
+        <button type="button" data-open-help aria-haspopup="dialog" aria-label="Help" title="Help"><span aria-hidden="true">?</span></button>
+      </div>
+    </header>
+    <div class="xha-visually-hidden" role="status" data-status></div>
+    {{ range $placement := slice "top" "bottom" }}
+      <div class="xha-player" data-player="{{ $placement }}">
+        <span class="xha-player-name" data-player-name></span>
+        <span class="xha-captures" role="img" data-captured hidden></span>
+      </div>
+      {{ if eq $placement "top" }}
+        <div class="xha-board-area">
+          <div class="xha-board-wrap">
+            <canvas class="xha-canvas" width="800" height="800" tabindex="0" role="application" aria-label="Chessboard" aria-describedby="{{ $id }}-board-controls {{ $id }}-selection"></canvas>
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+    <p class="xha-board-controls" id="{{ $id }}-board-controls" data-board-controls>
+      <span data-play-keys>{{ $keyboard }}</span>
+      <span data-review-keys hidden>Use Left and Right to step through moves. Home and End jump to the first and final positions.</span>
+    </p>
+    <p class="xha-match-notice" data-match-notice aria-hidden="true" hidden></p>
+    <div class="xha-end-actions" data-end-actions hidden>
+      <button type="button" class="xha-primary" data-review-match>Review match</button>
+      <button type="button" data-end-setup>Back to setup</button>
+    </div>
+    <div class="xha-review" data-review hidden>
+      <p role="status" aria-live="polite" data-review-position></p>
+      <div class="xha-review-steps" data-review-steps role="group" aria-label="Review moves">
+        <button type="button" data-review-first aria-label="Starting position">Start</button>
+        <button type="button" data-review-prev aria-label="Previous move">← Previous</button>
+        <button type="button" data-review-next aria-label="Next move">Next →</button>
+        <button type="button" data-review-last aria-label="Final position">End</button>
+      </div>
+    </div>
+    <div class="xha-tools">
+      <button type="button" data-undo disabled>Undo turn</button>
+      <button type="button" data-flip>Flip board</button>
+      <button type="button" data-ai-pause>Pause computer</button>
+    </div>
+    <div class="xha-tools" data-disassembly hidden aria-label="Disassemble selected Engine">
+      <button type="button" data-split-rook aria-pressed="false">Disassemble: Rail stays</button>
+      <button type="button" data-split-bishop aria-pressed="false">Disassemble: Brace stays</button>
+    </div>
+    <div class="xha-visually-hidden" id="{{ $id }}-selection" aria-live="polite" data-selection></div>
+    <div class="xha-move-strip" data-moves role="list" aria-label="Move history" tabindex="0" hidden></div>
+    <div class="xha-promotion" data-promotion hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="{{ $id }}-promote-title" tabindex="-1">
+        <h4 id="{{ $id }}-promote-title">Promote your piece</h4>
+        <div class="xha-promotion-choices" data-promotion-choices></div>
+        <button type="button" data-promotion-cancel>Cancel move</button>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="xha-dialog" data-settings aria-labelledby="{{ $id }}-settings-title">
+    <header class="xha-dialog-heading">
+      <h4 id="{{ $id }}-settings-title">Appearance</h4>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="xha-dialog-content">
+      <div class="xha-appearance">
+        <div>
+          <label for="{{ $id }}-board-style">Board style</label>
+          <select id="{{ $id }}-board-style" data-board-style disabled>
+            <option value="astral">Astral Sanctum</option>
+            <option value="blueprint">Blueprint</option>
+            <option value="brood">Brood Nest</option>
+            <option value="classic" selected>Classic</option>
+            <option value="derelict">Derelict</option>
+            <option value="bastion">Iron Bastion</option>
+            <option value="neon">Neon Night</option>
+            <option value="pixel">Pixel Arcade</option>
+            <option value="runehold">Runehold</option>
+            <option value="walnut">Walnut</option>
+          </select>
+        </div>
+        <div>
+          <label for="{{ $id }}-piece-set">Piece set</label>
+          <select id="{{ $id }}-piece-set" data-piece-set disabled>
+            <option value="astral">Astral Relics</option>
+            <option value="bastion">Bastion Shields</option>
+            <option value="brood">Chitin Brood</option>
+            <option value="emblems">Emblems</option>
+            <option value="derelict">Monoliths</option>
+            <option value="neon">Neon Night</option>
+            <option value="notation">Notation</option>
+            <option value="pixel">Pixel Arcade</option>
+            <option value="runehold">Runestones</option>
+            <option value="sculpted" selected>Sculpted</option>
+          </select>
+        </div>
+      </div>
+      <details class="xha-preview" data-appearance-preview>
+        <summary>Preview styles</summary>
+        <div class="xha-preview-content">
+          <div>
+            <h5 id="{{ $id }}-board-previews">Board styles</h5>
+            <div class="xha-preview-grid" data-board-previews role="group" aria-labelledby="{{ $id }}-board-previews"></div>
+          </div>
+          <div>
+            <h5 id="{{ $id }}-piece-previews">Piece sets</h5>
+            <div class="xha-preview-grid" data-piece-previews role="group" aria-labelledby="{{ $id }}-piece-previews"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog class="xha-dialog" data-help aria-labelledby="{{ $id }}-help-title">
+    <header class="xha-dialog-heading">
+      <h4 id="{{ $id }}-help-title">How pieces move</h4>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="xha-dialog-content">
+      <p>Drag a piece, or select it and then its destination. Dots mark legal moves, gold rings mark captures, and blue double rings mark Arch assembly or Xen castling.</p>
+      <p>{{ $keyboard }}</p>
+      <p>Sliding pieces need a clear path. Knights and hybrid pieces can jump when using a knight move, and Springtails can jump when moving two squares. South advances toward rank 8 and North toward rank 1.</p>
+      <label for="{{ $id }}-help-race">Race</label>
+      <select id="{{ $id }}-help-race" data-help-race>
+        {{ range $races }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}
+      </select>
+      <dl class="xha-piece-guide" data-piece-guide></dl>
+      <p data-promotion-guide></p>
+    </div>
+  </dialog>
+
+  <p data-board-error role="status" hidden>This browser cannot display the board.</p>
+  <noscript><p>Enable JavaScript to play this board.{{ if .Page.HasShortcode "xha_piece_guide" }} See <a href="#how-the-new-pieces-actually-move">how the new pieces move</a>.{{ end }}</p></noscript>
+</section>

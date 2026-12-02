@@ -1,0 +1,27 @@
+{
+  "title": "Which promotion?",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "south"
+  },
+  "moves": "g2g3 d7d5 a1c1+ c7c5 c2c3 e7e5 f1g2 g8f6 c3c4 d5d4 f2f4 b8c6 e1g1 f8e7 d1f2 e8g8 g2c6 b7c6 f4f5 h7h6 f2f3 e7d6 e3e4 a7a5 h2h4 a5a4 g3g4 f6h7 g1h2 f7f6 e2e3 d6c7 c1e1 c8d7 h2h3 a8b8 e1b1 b8b4 b1c1~r d8a8 f1c1+ f8b8 c1c2 d7e8 f3f2 e8f7 h3h2 b8b6 f2d1 a8b8 h2g1 b8b7 g1h2 b7b8 d1c1 h6h5 g4h5 f7h5 c2c3~r b6a6 c3b4 c5b4 c1f1 b8e8 f1g3 e8f7 c4c5 a6a7 c2c4 h7f8 c4b4 c7a5 b4a4 d4e3 b2b4 e3d2 g3e3 a5b4 b1g1 g7g5 a4b4 a7a2 g1d1 h5d1 e3d1 f7h5 b4b1 h5d1 b1d1 g5h4 h2h3 f8d7 h3h4 d7c5 h4g4 c5d3 g4f3 g8f7 f3e2 d3c1 e2e3 c1b3 e3d3 f7e7 d1h1 b3c5 d3e3 c5a4 h1h7 e7d6 h7h8 d2d1n e3f3 a4c3 h8h1 a2f2 f3g4 d1e3 g4h5 c3e4 h1e1 e3f5 h5g4 d6d5 e1a1 c6c5 a1a7 c5c4 a7a5 d5e6 a5a6 f5d6 g4h5 c4c3 a6c6 f2g2 h5h6 c3c2 h6h5 g2h2 h5g6 f6f5 g6g7 h2g2 g7h6 e4f6 c6d6 e6f7 d6f6 f7f6 h6h7 c2c1q h7h8 c1h1",
+  "tactic": {
+    "after": 111,
+    "plies": 2,
+    "goal": {
+      "checks": [
+        "promotion"
+      ]
+    },
+    "notes": {
+      "0": "Hum can promote the pawn on d2. Can you promote and give check on the same move?",
+      "1": "Choose a knight. From d1 it attacks e3 with a knight jump. The other promotion pieces cannot reach the Core from d1.",
+      "2": "The Core moves to f3. Hum keeps the new knight and has made Arch spend its reply moving the Core."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-baseline-depth-sweep/runs/d14-hum-arch-20.json",
+    "gameId": 6
+  }
+}

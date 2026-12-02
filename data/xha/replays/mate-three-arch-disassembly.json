@@ -1,0 +1,25 @@
+{
+  "title": "Pressure on the h-file",
+  "start": {
+    "northRace": "hum",
+    "southRace": "arch",
+    "first": "north"
+  },
+  "moves": "c7c5 g2g3 e7e5 a1c1+ g8f6 f2f4 e5f4 e3f4 h7h6 c2c4 d7d6 h2h3 f8e7 f1g2 e8g8 a2a3 d8d7 e1g1 b8c6 g3g4 f6h7 g2e4 e7h4 e2e3 h7f6 d1f3 g7g5 c1c3 d7d8 b2b4 c5b4 a3b4 a7a6 e4d5 c8e6 f1b1 e6d5 c4d5 c6a7 c3a1 f6h7 f3e4 d8d7 a1f6 h4f2 g1f2 f8c8 f6g7~b g8f8 g7h7 a6a5 h7h8",
+  "tactic": {
+    "after": 47,
+    "mate": 3,
+    "notes": {
+      "0": "The Engine on f6 is close to North's King, and there is a knight on h7. Look at the diagonal from f6 to h8.",
+      "1": "Arch leaves the Brace on f6 and puts the Rail on g7. The Rail checks up the g-file, and the Brace protects it.",
+      "2": "Hum retreats to f8. Can Arch clear the Brace's diagonal and put the Rail on the h-file in the same move?",
+      "3": "The Rail takes the knight on h7. Leaving g7 opens the Brace's line to h8.",
+      "4": "Hum pushes the a-pawn. The Rail can now give check on h8, where the Brace protects it.",
+      "5": "The Rail checks along the eighth rank. The Brace covers g7, the Rail takes away e8 and g8, and Hum's own pawn occupies f7."
+    }
+  },
+  "source": {
+    "file": "tools/xha-fairy-stockfish/reports/2026-11-29-native-baseline-depth-sweep/runs/d6-hum-arch-45.json",
+    "gameId": 8
+  }
+}

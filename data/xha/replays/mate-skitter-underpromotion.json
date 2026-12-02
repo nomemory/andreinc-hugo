@@ -1,0 +1,21 @@
+{
+  "title": "One square from promotion",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "a8": "K" },
+      "south": { "b6": "K", "c7": "P" }
+    }
+  },
+  "moves": "c7c8s",
+  "tactic": {
+    "after": 0,
+    "mate": 1,
+    "notes": {
+      "0": "The Grub can turn into three different pieces on c8. Which one can give check and cover b8 at the same time?",
+      "1": "The Springtail leaps over b8 to check a8, and its one-square step covers b8. The Hiveheart covers a7 and b7. A Thorn would stalemate, and a Mantis would leave b8 open."
+    }
+  }
+}

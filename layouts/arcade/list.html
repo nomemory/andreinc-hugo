@@ -1,0 +1,28 @@
+{{ define "main" }}
+<content>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+
+  {{ $games := .RegularPages.ByWeight }}
+  {{ with $games }}
+    <h2>Play in the browser</h2>
+    <ul>
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}">Play {{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
+  {{ $articles := slice }}
+  {{ range $games }}
+    {{ with .Params.sourceArticle }}
+      {{ with site.GetPage . }}
+        {{ $articles = $articles | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <h2>Articles</h2>
+  {{ partial "blog-post-list.html" (dict "pages" (sort (uniq $articles) "Date" "desc")) }}
+</content>
+{{ end }}

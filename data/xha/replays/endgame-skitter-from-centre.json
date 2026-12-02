@@ -1,0 +1,42 @@
+{
+  "title": "Springtail from d4 to h1",
+  "start": {
+    "northRace": "hum",
+    "southRace": "xen",
+    "first": "south",
+    "position": {
+      "north": { "d4": "K" },
+      "south": { "c6": "K", "e6": "S" }
+    }
+  },
+  "moves": "c6d6 d4c4 d6e5 c4c3 e5d5 c3d2 d5d4 d2d1 d4d3 d1e1 e6e5 e1f1 d3e3 f1e1 e5e4 e1d1 e3d3 d1e1 e4e2 e1d1 e2d2 d1e1 d3e3 e1f1 e3f3 f1g1 d2f2 g1h1 f3g4 h1g1 g4g3 g1h1 f2f1",
+  "notes": {
+    "0": "North starts on d4. The Springtail covers e4 from e6. Bring the Hiveheart down to use that square alongside the ones it can cover itself.",
+    "1": "From d6, the Hiveheart covers c5, d5 and e5. With e4 also covered, North can go to c4 or drop back to c3, d3 or e3.",
+    "3": "South steps to e5 to cover d4 and d5. North can still stay near the middle and chooses c3 here.",
+    "5": "From d5, the Hiveheart takes away c4 and d4. North goes to d2, one step from the edge.",
+    "7": "South's Hiveheart follows to d4, covering c3, d3 and e3. North can stay on the second rank or step down to the first.",
+    "8": "North chooses d1. The Springtail hasn't moved yet.",
+    "9": "From d3, the Hiveheart shuts off c2, d2 and e2. North can only go left or right along the first rank.",
+    "11": "The Springtail starts down the e-file while North shuffles toward f1.",
+    "13": "South's Hiveheart follows along the third rank. From e3 it covers d2, e2 and f2, though North still has room on the g-file.",
+    "15": "The Springtail drops to e4 and can now reach e2 in a single leap. North goes back to d1.",
+    "17": "The Hiveheart returns to d3 to keep North on the first rank and stand close enough to protect the Springtail when it comes to e2.",
+    "19": "The Springtail leaps to e2 with check. The Hiveheart on d3 guards the Springtail and covers d2. North can go to d1 or f1.",
+    "21": "The Springtail steps from e2 to d2 with check. From d2 it covers e2 and f2, so it can help shut off the second rank while South's Hiveheart moves.",
+    "23": "South's Hiveheart takes e3. The Springtail covers d1, and both pieces cover the nearby squares on the second rank. North has to go to f1.",
+    "25": "From f3, South's Hiveheart guards f2 and g2. North can go back to e1 or step to g1, one square from the corner."
+  },
+  "tactic": {
+    "after": 26,
+    "mate": 4,
+    "notes": {
+      "0": "North is on g1. Put the Springtail where it can take away f1, g2 and h2 at once.",
+      "1": "The Springtail leaps to f2, protected by the Hiveheart. It covers f1 and g2 with steps and h2 with a leap. North has to go to h1.",
+      "2": "North is in the corner. Move the Hiveheart over to take over the squares on the second rank before the Springtail gives check.",
+      "3": "From g4, South's Hiveheart can step down to g3 next turn. For now, the Springtail still covers g2 and h2, leaving only g1.",
+      "5": "The Hiveheart reaches g3 and takes over g2 and h2. The Springtail also keeps f1 closed, so North must go back to h1.",
+      "7": "The Springtail steps to f1. It checks h1 with the two-square leap and covers g1 with its one-square step. The Hiveheart covers g2 and h2."
+    }
+  }
+}
