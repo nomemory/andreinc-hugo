@@ -1,0 +1,13 @@
+{{- $pageSize := 50 -}}
+{{- $items := .items | default slice -}}
+{{- $totalPages := .totalPages | default (div (add (len $items) (sub $pageSize 1)) $pageSize) -}}
+{{- $currentPage := .page | default 1 | int -}}
+{{- $basePath := strings.TrimSuffix "/" (.basePath | default "") -}}
+{{- $paths := slice $basePath -}}
+{{- if gt $totalPages 1 -}}
+  {{- range seq 2 $totalPages -}}
+    {{- $paths = $paths | append (path.Join $basePath (printf "page/%d" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $offset := mul (sub $currentPage 1) $pageSize -}}
+{{- return (dict "paths" $paths "currentPage" $currentPage "items" (first $pageSize (after $offset $items))) -}}

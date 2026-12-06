@@ -1,0 +1,20 @@
+{{- $pagination := partial "pagination/pages.html" . -}}
+{{- $totalPages := len $pagination.paths -}}
+{{- range $index, $path := $pagination.paths -}}
+  {{- /* The unfiltered first page comes from the section's _index.md. */ -}}
+  {{- if $path -}}
+    {{- $params := merge ($.params | default dict) (dict $.pageParam (add $index 1) $.totalPagesParam $totalPages) -}}
+    {{- $page := dict
+      "content" (dict "mediaType" "text/markdown" "value" $.content)
+      "kind" "page"
+      "layout" $.layout
+      "params" $params
+      "path" $path
+      "title" $.title
+    -}}
+    {{- with $.type -}}
+      {{- $page = merge $page (dict "type" .) -}}
+    {{- end -}}
+    {{- $.adapter.AddPage $page -}}
+  {{- end -}}
+{{- end -}}

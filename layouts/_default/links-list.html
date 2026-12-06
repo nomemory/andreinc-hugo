@@ -29,30 +29,17 @@
     {{ $links = $filtered }}
   {{ end }}
 
-  {{ $pageSize := 50 }}
-  {{ $pageNum := .Params.linkPage | default 1 }}
-  {{ $totalPages := .Params.linkTotalPages | default (div (add (len $links) 49) 50) }}
-  {{ $start := mul (sub $pageNum 1) $pageSize }}
-  {{ $pageLinks := first $pageSize (after $start $links) }}
-
   {{ $basePath := "links/" }}
   {{ if $currentTag }}
     {{ $basePath = printf "links/%s/" ($currentTag | urlize) }}
   {{ end }}
 
-  {{ $prevURL := "" }}
-  {{ if gt $pageNum 1 }}
-    {{ if eq $pageNum 2 }}
-      {{ $prevURL = $basePath }}
-    {{ else }}
-      {{ $prevURL = printf "%spage/%d/" $basePath (sub $pageNum 1) }}
-    {{ end }}
-  {{ end }}
-
-  {{ $nextURL := "" }}
-  {{ if lt $pageNum $totalPages }}
-    {{ $nextURL = printf "%spage/%d/" $basePath (add $pageNum 1) }}
-  {{ end }}
+  {{ $pagination := partial "pagination/pages.html" (dict
+    "items" $links
+    "page" .Params.linkPage
+    "totalPages" .Params.linkTotalPages
+    "basePath" $basePath
+  ) }}
 
   <section>
     <p>
@@ -68,7 +55,7 @@
   <br/>
 
   <section id="links-list">
-    {{ range $pageLinks }}
+    {{ range $pagination.items }}
       {{ $anchor := printf "link-%s-%s" (.title | anchorize) (substr (md5 .url) 0 8) }}
       <article class="link-item" id="{{ $anchor }}">
         {{ $dateAdded := .date_added | default (now.Format "2006-01-02") }}
@@ -99,29 +86,7 @@
     {{ end }}
   </section>
 
-  {{ if gt $totalPages 1 }}
-    <nav class="links-pagination list-pagination">
-      {{ if $prevURL }}
-        <a href="{{ $prevURL | relURL }}" class="list-page-nav">prev</a>
-      {{ end }}
-      <span class="list-page-numbers">
-        {{ range seq 1 $totalPages }}
-          {{ $pageURL := $basePath }}
-          {{ if gt . 1 }}
-            {{ $pageURL = printf "%spage/%d/" $basePath . }}
-          {{ end }}
-          {{ if eq . $pageNum }}
-            <a href="{{ $pageURL | relURL }}" class="list-page-link" aria-current="page">{{ . }}</a>
-          {{ else }}
-            <a href="{{ $pageURL | relURL }}" class="list-page-link">{{ . }}</a>
-          {{ end }}
-        {{ end }}
-      </span>
-      {{ if $nextURL }}
-        <a href="{{ $nextURL | relURL }}" class="list-page-nav">next</a>
-      {{ end }}
-    </nav>
-  {{ end }}
+  {{ partial "pagination/nav.html" (dict "pagination" $pagination "class" "links-pagination") }}
 </main>
 
 {{ end }}

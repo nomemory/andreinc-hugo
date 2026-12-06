@@ -79,12 +79,6 @@
 {{ end }}
 {{ $problemCount := len $problems }}
 
-{{ $pageSize := 50 }}
-{{ $pageNum := .Params.olympiadPage | default 1 }}
-{{ $totalPages := .Params.olympiadTotalPages | default (cond (gt (len $problems) 0) (div (add (len $problems) 49) 50) 1) }}
-{{ $start := mul (sub $pageNum 1) $pageSize }}
-{{ $pageProblems := first $pageSize (after $start $problems) }}
-
 {{ $basePath := "olympiad/" }}
 {{ if and $currentTag $currentDifficulty $currentGrade }}
   {{ $basePath = printf "olympiad/tags/%s/grade/%s/difficulty/%s/" ($currentTag | urlize) ($currentGrade | urlize) ($currentDifficulty | urlize) }}
@@ -102,19 +96,12 @@
   {{ $basePath = printf "olympiad/grade/%s/" ($currentGrade | urlize) }}
 {{ end }}
 
-{{ $prevURL := "" }}
-{{ if gt $pageNum 1 }}
-  {{ if eq $pageNum 2 }}
-    {{ $prevURL = $basePath }}
-  {{ else }}
-    {{ $prevURL = printf "%spage/%d/" $basePath (sub $pageNum 1) }}
-  {{ end }}
-{{ end }}
-
-{{ $nextURL := "" }}
-{{ if lt $pageNum $totalPages }}
-  {{ $nextURL = printf "%spage/%d/" $basePath (add $pageNum 1) }}
-{{ end }}
+{{ $pagination := partial "pagination/pages.html" (dict
+  "items" $problems
+  "page" .Params.olympiadPage
+  "totalPages" .Params.olympiadTotalPages
+  "basePath" $basePath
+) }}
 
 {{ $allURL := "olympiad/" | relURL }}
 {{ $tagURLFor := dict }}
@@ -176,7 +163,7 @@
   <br/>
 
   <section id="olympiad-problem-list">
-    {{ range $pageProblems }}
+    {{ range $pagination.items }}
       {{ $tags := .Params.problemTags | default slice }}
       {{ $difficulty := .Params.difficulty | default "" }}
       {{ $grades := .Params.gradeLevel | default slice }}
@@ -242,28 +229,6 @@
 </script>
 {{ end }}
 
-{{ if gt $totalPages 1 }}
-  <nav class="olympiad-pagination list-pagination">
-    {{ if $prevURL }}
-      <a href="{{ $prevURL | relURL }}" class="list-page-nav">prev</a>
-    {{ end }}
-    <span class="list-page-numbers">
-      {{ range seq 1 $totalPages }}
-        {{ $pageURL := $basePath }}
-        {{ if gt . 1 }}
-          {{ $pageURL = printf "%spage/%d/" $basePath . }}
-        {{ end }}
-        {{ if eq . $pageNum }}
-          <a href="{{ $pageURL | relURL }}" class="list-page-link" aria-current="page">{{ . }}</a>
-        {{ else }}
-          <a href="{{ $pageURL | relURL }}" class="list-page-link">{{ . }}</a>
-        {{ end }}
-      {{ end }}
-    </span>
-    {{ if $nextURL }}
-      <a href="{{ $nextURL | relURL }}" class="list-page-nav">next</a>
-    {{ end }}
-  </nav>
-{{ end }}
+{{ partial "pagination/nav.html" (dict "pagination" $pagination "class" "olympiad-pagination") }}
 
 {{ end }}

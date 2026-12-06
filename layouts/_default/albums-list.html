@@ -29,30 +29,17 @@
     {{ $entries = $filtered }}
   {{ end }}
 
-  {{ $pageSize := 50 }}
-  {{ $pageNum := .Params.entryPage | default 1 }}
-  {{ $totalPages := .Params.entryTotalPages | default (div (add (len $entries) 49) 50) }}
-  {{ $start := mul (sub $pageNum 1) $pageSize }}
-  {{ $pageEntries := first $pageSize (after $start $entries) }}
-
   {{ $basePath := "lists/albums/" }}
   {{ if $currentGenre }}
     {{ $basePath = printf "lists/albums/%s/" ($currentGenre | urlize) }}
   {{ end }}
 
-  {{ $prevURL := "" }}
-  {{ if gt $pageNum 1 }}
-    {{ if eq $pageNum 2 }}
-      {{ $prevURL = $basePath }}
-    {{ else }}
-      {{ $prevURL = printf "%spage/%d/" $basePath (sub $pageNum 1) }}
-    {{ end }}
-  {{ end }}
-
-  {{ $nextURL := "" }}
-  {{ if lt $pageNum $totalPages }}
-    {{ $nextURL = printf "%spage/%d/" $basePath (add $pageNum 1) }}
-  {{ end }}
+  {{ $pagination := partial "pagination/pages.html" (dict
+    "items" $entries
+    "page" .Params.entryPage
+    "totalPages" .Params.entryTotalPages
+    "basePath" $basePath
+  ) }}
 
   {{ partial "list-filters.html" (dict
     "base" "lists/albums/"
@@ -64,35 +51,13 @@
   <br/>
 
   {{ partial "list-items.html" (dict
-    "entries" $pageEntries
+    "entries" $pagination.items
     "genreBase" "lists/albums/"
     "prefix" "alb"
     "currentGenre" $currentGenre
   ) }}
 
-  {{ if gt $totalPages 1 }}
-    <nav class="alb-pagination list-pagination">
-      {{ if $prevURL }}
-        <a href="{{ $prevURL | relURL }}" class="list-page-nav">prev</a>
-      {{ end }}
-      <span class="list-page-numbers">
-        {{ range seq 1 $totalPages }}
-          {{ $pageURL := $basePath }}
-          {{ if gt . 1 }}
-            {{ $pageURL = printf "%spage/%d/" $basePath . }}
-          {{ end }}
-          {{ if eq . $pageNum }}
-            <a href="{{ $pageURL | relURL }}" class="list-page-link" aria-current="page">{{ . }}</a>
-          {{ else }}
-            <a href="{{ $pageURL | relURL }}" class="list-page-link">{{ . }}</a>
-          {{ end }}
-        {{ end }}
-      </span>
-      {{ if $nextURL }}
-        <a href="{{ $nextURL | relURL }}" class="list-page-nav">next</a>
-      {{ end }}
-    </nav>
-  {{ end }}
+  {{ partial "pagination/nav.html" (dict "pagination" $pagination "class" "alb-pagination") }}
 </main>
 
 {{ partial "scripts-preview.html" . }}

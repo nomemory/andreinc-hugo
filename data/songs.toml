@@ -340,6 +340,312 @@ jukebox = ["plural_nocturne"]
 thought = "Rhythmically playful."
 
 [[entries]]
+title = "Brothers On The Slide"
+artist = "Cymande"
+type = "song"
+genres = ["funk", "soul"]
+youtube_video = "https://www.youtube.com/watch?v=m4WY2VAQNjk"
+youtube_video_id = "m4WY2VAQNjk"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Rain Can't Reach Us"
+artist = "Yannis & The Yaw, Tony Allen, Yannis"
+type = "song"
+genres = ["afrobeat", "indie rock"]
+youtube_video = "https://www.youtube.com/watch?v=4ySrcbQoFUE"
+youtube_video_id = "4ySrcbQoFUE"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "House of the Rising Sun"
+artist = "Idris Muhammad"
+type = "song"
+genres = ["jazz-funk", "soul"]
+youtube_video = "https://www.youtube.com/watch?v=nCvFZ_a0nKg"
+youtube_video_id = "nCvFZ_a0nKg"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Pastime Paradise"
+artist = "Charlie's Roots, Sensational Roots"
+type = "song"
+genres = ["calypso", "funk", "soul"]
+youtube_video = "https://www.youtube.com/watch?v=Ww8dSum_zME"
+youtube_video_id = "Ww8dSum_zME"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Tengo Mis Días Buenos"
+artist = "Frutería Toñi"
+type = "song"
+genres = ["progressive rock", "jazz rock"]
+youtube_video = "https://www.youtube.com/watch?v=GGSt-pBZxlc"
+youtube_video_id = "GGSt-pBZxlc"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Northern Lights"
+artist = "Puccio Roelens"
+type = "song"
+genres = ["jazz-funk", "library music"]
+youtube_video = "https://www.youtube.com/watch?v=7rEx5LOwyO0"
+youtube_video_id = "7rEx5LOwyO0"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Plane"
+artist = "Ork"
+type = "song"
+genres = ["electronic", "experimental rock"]
+youtube_video = "https://www.youtube.com/watch?v=OqKvxuSun9o"
+youtube_video_id = "OqKvxuSun9o"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Berghain"
+artist = "ROSALÍA, Björk, Yves Tumor"
+type = "song"
+genres = ["art pop", "experimental pop"]
+youtube_video = "https://www.youtube.com/watch?v=htQBS2Ikz6c"
+youtube_video_id = "htQBS2Ikz6c"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Lovely Sewer"
+artist = "Yves Tumor"
+type = "song"
+genres = ["art rock", "psychedelic pop"]
+youtube_video = "https://www.youtube.com/watch?v=XKV-r_oZs5Y"
+youtube_video_id = "XKV-r_oZs5Y"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Everything is romantic featuring caroline polachek"
+artist = "Charli xcx, Caroline Polachek"
+type = "song"
+genres = ["art pop", "electronic"]
+youtube_video = "https://www.youtube.com/watch?v=99dsnI6M-a4"
+youtube_video_id = "99dsnI6M-a4"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Wild Horses"
+artist = "The Sundays"
+type = "song"
+genres = ["dream pop", "indie pop"]
+youtube_video = "https://www.youtube.com/watch?v=fQqG_I9ZXtg"
+youtube_video_id = "fQqG_I9ZXtg"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Jet Set Junta"
+artist = "The Monochrome Set"
+type = "song"
+genres = ["post-punk", "new wave"]
+youtube_video = "https://www.youtube.com/watch?v=4ouBnu9AQcU"
+youtube_video_id = "4ouBnu9AQcU"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Vitamin C"
+artist = "CAN"
+type = "song"
+genres = ["krautrock", "experimental rock"]
+youtube_video = "https://www.youtube.com/watch?v=YmN9oHa3ZIQ"
+youtube_video_id = "YmN9oHa3ZIQ"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Deadly Valentine"
+artist = "Charlotte Gainsbourg"
+type = "song"
+genres = ["art pop", "electronic"]
+youtube_video = "https://www.youtube.com/watch?v=LkyIVKbCfG8"
+youtube_video_id = "LkyIVKbCfG8"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Miami"
+artist = "Baxter Dury"
+type = "song"
+genres = ["indie pop", "spoken word"]
+youtube_video = "https://www.youtube.com/watch?v=HyILwv1KBT4"
+youtube_video_id = "HyILwv1KBT4"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Supernature MMXXV - Purple Disco Machine Remix - Edit"
+artist = "Purple Disco Machine, Cerrone, Christine and the Queens"
+type = "song"
+genres = ["disco", "nu-disco"]
+youtube_video = "https://www.youtube.com/watch?v=QpPTEBvyH_4"
+youtube_video_id = "QpPTEBvyH_4"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Lady Day and John Coltrane"
+artist = "Gil Scott-Heron"
+type = "song"
+genres = ["soul", "jazz"]
+youtube_video = "https://www.youtube.com/watch?v=7aRNUsmfeck"
+youtube_video_id = "7aRNUsmfeck"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Light House"
+artist = "Future Islands"
+type = "song"
+genres = ["synth-pop", "indie pop"]
+youtube_video = "https://www.youtube.com/watch?v=clFzEWLrqUQ"
+youtube_video_id = "clFzEWLrqUQ"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Easy"
+artist = "Faith No More"
+type = "song"
+genres = ["alternative rock", "soul"]
+youtube_video = "https://www.youtube.com/watch?v=GDHEr8vUaKg"
+youtube_video_id = "GDHEr8vUaKg"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "The Jam"
+artist = "High Fade"
+type = "song"
+genres = ["funk", "funk rock"]
+youtube_video = "https://www.youtube.com/watch?v=8sHn89mo1qk"
+youtube_video_id = "8sHn89mo1qk"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Silencio"
+artist = "U2"
+type = "song"
+genres = ["alternative rock", "art rock"]
+youtube_video = "https://www.youtube.com/watch?v=SNm0-436Kfw"
+youtube_video_id = "SNm0-436Kfw"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Imitation Of Life"
+artist = "R.E.M."
+type = "song"
+genres = ["alternative rock", "jangle pop"]
+youtube_video = "https://www.youtube.com/watch?v=W9YWqYuMTIQ"
+youtube_video_id = "W9YWqYuMTIQ"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "PSYCHO KILLER (featuring Victoria De Angelis)"
+artist = "Duran Duran"
+type = "song"
+genres = ["new wave", "dance rock"]
+youtube_video = "https://www.youtube.com/watch?v=sINbsmnQ_9E"
+youtube_video_id = "sINbsmnQ_9E"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "You Can't Hurry Love - 2016 Remaster"
+artist = "Phil Collins"
+type = "song"
+genres = ["pop", "soul"]
+youtube_video = "https://www.youtube.com/watch?v=cJQwYntOotY"
+youtube_video_id = "cJQwYntOotY"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Stranger In Town"
+artist = "TOTO"
+type = "song"
+genres = ["pop rock", "arena rock"]
+youtube_video = "https://www.youtube.com/watch?v=pijgLyKToSI"
+youtube_video_id = "pijgLyKToSI"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Cold as Ice"
+artist = "Foreigner"
+type = "song"
+genres = ["hard rock", "arena rock"]
+youtube_video = "https://www.youtube.com/watch?v=ySb1f9zWJkQ"
+youtube_video_id = "ySb1f9zWJkQ"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Double Vision"
+artist = "Foreigner"
+type = "song"
+genres = ["hard rock", "arena rock"]
+youtube_video = "https://www.youtube.com/watch?v=KDP1JCV7jDo"
+youtube_video_id = "KDP1JCV7jDo"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Get Real - Sounds Right Mix (feat. NATURE)"
+artist = "David Bowie, Brian Eno, NATURE"
+type = "song"
+genres = ["art rock", "electronic"]
+youtube_video = "https://www.youtube.com/watch?v=6ekVur9r1Kc"
+youtube_video_id = "6ekVur9r1Kc"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Sheep and Water (3rd Trial)"
+artist = "Höstsonaten"
+type = "song"
+genres = ["progressive rock", "symphonic rock"]
+youtube_video = "https://www.youtube.com/watch?v=tgEiXyr3RNQ"
+youtube_video_id = "tgEiXyr3RNQ"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "String Theory"
+artist = "Teleman"
+type = "song"
+genres = ["indie pop", "synth-pop"]
+youtube_video = "https://www.youtube.com/watch?v=LVgtqusxejo"
+youtube_video_id = "LVgtqusxejo"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Walking on both Sides"
+artist = "Pink Turns Blue"
+type = "song"
+genres = ["post-punk", "darkwave"]
+youtube_video = "https://www.youtube.com/watch?v=uLvHfxtmJtU"
+youtube_video_id = "uLvHfxtmJtU"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "When I'm Falling"
+artist = "Avishai Cohen, Gothenburg Symphony Orchestra, Elchin Shirinov, Mark Guiliana"
+type = "song"
+genres = ["jazz", "orchestral"]
+youtube_video = "https://www.youtube.com/watch?v=q3gMaeGYMx0"
+youtube_video_id = "q3gMaeGYMx0"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Stroker Ace"
+artist = "Lovage, Mike Patton, Jennifer Charles, Nathaniel Merriweather"
+type = "song"
+genres = ["trip-hop", "downtempo"]
+youtube_video = "https://www.youtube.com/watch?v=I6opOz3Y9-w"
+youtube_video_id = "I6opOz3Y9-w"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Broken Homes"
+artist = "Tricky, Martina Topley-Bird, PJ Harvey"
+type = "song"
+genres = ["trip-hop", "downtempo"]
+youtube_video = "https://www.youtube.com/watch?v=3qXgs_DVhAA"
+youtube_video_id = "3qXgs_DVhAA"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
 title = "Three of a Perfect Pair"
 artist = "King Crimson"
 type = "song"
@@ -347,8 +653,44 @@ genres = ["art rock", "progressive rock"]
 year = 1984
 youtube_video = "https://www.youtube.com/watch?v=QdMHy074kNc"
 youtube_video_id = "QdMHy074kNc"
-jukebox = ["plural_nocturne"]
+jukebox = ["plural_nocturne", "beat_caffe_eclectics_6"]
 thought = "Sharp with tension."
+
+[[entries]]
+title = "So Long, And Thanks For All The Fish"
+artist = "A Perfect Circle"
+type = "song"
+genres = ["alternative rock", "alternative metal"]
+youtube_video = "https://www.youtube.com/watch?v=6UNC8ATTHq4"
+youtube_video_id = "6UNC8ATTHq4"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Sárember"
+artist = "Thy Catafalque"
+type = "song"
+genres = ["avant-garde metal", "progressive metal"]
+youtube_video = "https://www.youtube.com/watch?v=uv4FX-7E2hI"
+youtube_video_id = "uv4FX-7E2hI"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Sapphire - Perturbator Version"
+artist = "Alcest, Perturbator"
+type = "song"
+genres = ["synthwave", "electronic"]
+youtube_video = "https://www.youtube.com/watch?v=A9yJq1tpTyM"
+youtube_video_id = "A9yJq1tpTyM"
+jukebox = ["beat_caffe_eclectics_6"]
+
+[[entries]]
+title = "Vreden"
+artist = "Sara Parkman"
+type = "song"
+genres = ["folk", "swedish"]
+youtube_video = "https://www.youtube.com/watch?v=Z5aCljpFEDE"
+youtube_video_id = "Z5aCljpFEDE"
+jukebox = ["beat_caffe_eclectics_6"]
 
 [[entries]]
 title = "Sugar for the Pill"
@@ -1830,3 +2172,246 @@ youtube_video = "https://www.youtube.com/watch?v=ndBVeYKGKYA&list=RDndBVeYKGKYA&
 youtube_video_id = "ndBVeYKGKYA"
 jukebox = ["non_english_world"]
 thought = "Crimson."
+
+[[entries]]
+title = "Scavenger of Human Sorrow"
+artist = "Death"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=hN8XncMtwAA"
+youtube_video_id = "hN8XncMtwAA"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Trapped In A Corner"
+artist = "Death"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=wH56VOptIDI"
+youtube_video_id = "wH56VOptIDI"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "The Anticosmic Overload"
+artist = "Obscura"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=mesr2siegRg"
+youtube_video_id = "mesr2siegRg"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Septuagint"
+artist = "Obscura"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=mfQfPII7_bI"
+youtube_video_id = "mfQfPII7_bI"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Epitaph"
+artist = "Necrophagist"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=Gq0C7jqsH-4"
+youtube_video_id = "Gq0C7jqsH-4"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Apparition"
+artist = "Spawn of Possession"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=79mvCM6XNpk"
+youtube_video_id = "79mvCM6XNpk"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Church of Deviance"
+artist = "Spawn of Possession"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=U3tqsmWEA88"
+youtube_video_id = "U3tqsmWEA88"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Disavow Your God"
+artist = "Gorod"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=WR19W1MqVe8"
+youtube_video_id = "WR19W1MqVe8"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Carved in the Wind"
+artist = "Gorod"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=BbYt8ML0wng"
+youtube_video_id = "BbYt8ML0wng"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Earthborn Evolution"
+artist = "Beyond Creation"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=ovzRpdxRj0Q"
+youtube_video_id = "ovzRpdxRj0Q"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Cthulhu"
+artist = "Alkaloid"
+type = "song"
+genres = ["progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=sidk6sU5bXs"
+youtube_video_id = "sidk6sU5bXs"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "The Blackest Reaches"
+artist = "Revocation"
+type = "song"
+genres = ["technical death metal", "thrash metal"]
+youtube_video = "https://www.youtube.com/watch?v=WeYdmFZKxfA"
+youtube_video_id = "WeYdmFZKxfA"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Dismantle the Dictator"
+artist = "Revocation"
+type = "song"
+genres = ["technical death metal", "thrash metal"]
+youtube_video = "https://www.youtube.com/watch?v=mmg3jr7Bhfo"
+youtube_video_id = "mmg3jr7Bhfo"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Veil of Maya"
+artist = "Cynic"
+type = "song"
+genres = ["progressive death metal", "jazz fusion"]
+youtube_video = "https://www.youtube.com/watch?v=dSwmlthrB-I"
+youtube_video_id = "dSwmlthrB-I"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Mother Man"
+artist = "Atheist"
+type = "song"
+genres = ["technical death metal", "jazz fusion"]
+youtube_video = "https://www.youtube.com/watch?v=bdVI2IOQ5ak"
+youtube_video_id = "bdVI2IOQ5ak"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "The Embossed"
+artist = "Ephel Duath"
+type = "song"
+genres = ["avant-garde metal", "progressive metal"]
+youtube_video = "https://www.youtube.com/watch?v=zwR3m6HDf3w"
+youtube_video_id = "zwR3m6HDf3w"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "The Flickering Warmth"
+artist = "Ephel Duath"
+type = "song"
+genres = ["avant-garde metal", "progressive metal"]
+youtube_video = "https://www.youtube.com/watch?v=EPj7LWJa13U"
+youtube_video_id = "EPj7LWJa13U"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "And the Psychic Saw"
+artist = "Atheist"
+type = "song"
+genres = ["technical death metal", "jazz fusion"]
+youtube_video = "https://www.youtube.com/watch?v=534TEUvmOOw"
+youtube_video_id = "534TEUvmOOw"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Drone Corpse Aviator"
+artist = "Archspire"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=mV_bZkEt_YM"
+youtube_video_id = "mV_bZkEt_YM"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Involuntary Doppelgänger"
+artist = "Archspire"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=5MyRtJDMeio"
+youtube_video_id = "5MyRtJDMeio"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Gula"
+artist = "First Fragment"
+type = "song"
+genres = ["technical death metal", "neoclassical metal"]
+youtube_video = "https://www.youtube.com/watch?v=PcxBP9IdFfM"
+youtube_video_id = "PcxBP9IdFfM"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "La Veuve et Le Martyr"
+artist = "First Fragment"
+type = "song"
+genres = ["technical death metal", "neoclassical metal"]
+youtube_video = "https://www.youtube.com/watch?v=K-GurZ_Ye7E"
+youtube_video_id = "K-GurZ_Ye7E"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "The Promethean Kings"
+artist = "Inferi"
+type = "song"
+genres = ["technical death metal", "melodic death metal"]
+youtube_video = "https://www.youtube.com/watch?v=3ShDewiyYXo"
+youtube_video_id = "3ShDewiyYXo"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Waking Divinity"
+artist = "Equipoise"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=ib-9EkcsueE"
+youtube_video_id = "ib-9EkcsueE"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Algorithmic Salvation"
+artist = "The Zenith Passage"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=_KYg9IPZxk8"
+youtube_video_id = "_KYg9IPZxk8"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Carriers of the Plague"
+artist = "Psycroptic"
+type = "song"
+genres = ["technical death metal"]
+youtube_video = "https://www.youtube.com/watch?v=pqyagau130s"
+youtube_video_id = "pqyagau130s"
+jukebox = ["metale_favorite"]
+
+[[entries]]
+title = "Colonising The Sun"
+artist = "Theory In Practice"
+type = "song"
+genres = ["technical death metal", "progressive death metal"]
+youtube_video = "https://www.youtube.com/watch?v=3gDiZyAr9A4"
+youtube_video_id = "3gDiZyAr9A4"
+jukebox = ["metale_favorite"]

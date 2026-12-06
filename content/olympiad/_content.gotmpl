@@ -1,4 +1,4 @@
-{{ $adapter := . }}
+{{ $pagination := dict "adapter" . "layout" "list" "type" "olympiad" "pageParam" "olympiadPage" "totalPagesParam" "olympiadTotalPages" }}
 {{ $problemMeta := slice }}
 {{ range readDir "content/olympiad" }}
   {{ if and (not .IsDir) (hasSuffix .Name ".md") (ne .Name "_index.md") }}
@@ -22,7 +22,6 @@
   {{ end }}
 {{ end }}
 {{ $allProblems := sort $problemMeta "code" "desc" }}
-{{ $pageSize := 50 }}
 
 {{ $allTags := slice }}
 {{ $allDifficulties := slice }}
@@ -64,7 +63,6 @@
   {{ end }}
 {{ end }}
 
-{{ $totalProblems := len $allProblems }}
 {{ $indexRaw := readFile "content/olympiad/_index.md" }}
 {{ $indexParts := split $indexRaw "+++" }}
 {{ $indexBody := "" }}
@@ -73,20 +71,12 @@
 {{ else }}
   {{ $indexBody = strings.TrimSpace $indexRaw }}
 {{ end }}
-{{ $mainContent := dict "mediaType" "text/markdown" "value" $indexBody }}
-{{ $totalPages := cond (gt $totalProblems 0) (div (add $totalProblems (sub $pageSize 1)) $pageSize) 1 }}
-{{ range seq 2 $totalPages }}
-  {{ $pageNum := . }}
-  {{ $adapter.AddPage (dict
-    "content" $mainContent
-    "kind" "page"
-    "layout" "list"
-    "type" "olympiad"
-    "params" (dict "usekatex" true "olympiadPage" $pageNum "olympiadTotalPages" $totalPages)
-    "path" (printf "page/%d" $pageNum)
-    "title" "Olympiad"
-  ) }}
-{{ end }}
+{{ partial "pagination/add-pages.html" (merge $pagination (dict
+  "items" $allProblems
+  "content" $indexBody
+  "params" (dict "usekatex" true)
+  "title" "Olympiad"
+)) }}
 
 {{ range $allTags }}
   {{ $tag := . }}
@@ -96,59 +86,25 @@
       {{ $filtered = $filtered | append . }}
     {{ end }}
   {{ end }}
-  {{ $count := len $filtered }}
-  {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-  {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by tag `%s`." $tag) }}
-  {{ $adapter.AddPage (dict
-    "content" $content
-    "kind" "page"
-    "layout" "list"
-    "type" "olympiad"
-    "params" (dict "usekatex" true "olympiadTag" $tag "olympiadPage" 1 "olympiadTotalPages" $pages)
-    "path" (printf "tags/%s" ($tag | urlize))
+  {{ partial "pagination/add-pages.html" (merge $pagination (dict
+    "items" $filtered
+    "basePath" (printf "tags/%s" ($tag | urlize))
+    "content" (printf "Problems filtered by tag `%s`." $tag)
+    "params" (dict "usekatex" true "olympiadTag" $tag)
     "title" "Olympiad"
-  ) }}
-  {{ range seq 2 $pages }}
-    {{ $pageNum := . }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadTag" $tag "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-      "path" (printf "tags/%s/page/%d" ($tag | urlize) $pageNum)
-      "title" "Olympiad"
-    ) }}
-  {{ end }}
+  )) }}
 {{ end }}
 
 {{ range $allDifficulties }}
   {{ $difficulty := . }}
   {{ $filtered := where $allProblems "difficulty" $difficulty }}
-  {{ $count := len $filtered }}
-  {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-  {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by difficulty `%s`." $difficulty) }}
-  {{ $adapter.AddPage (dict
-    "content" $content
-    "kind" "page"
-    "layout" "list"
-    "type" "olympiad"
-    "params" (dict "usekatex" true "olympiadDifficulty" $difficulty "olympiadPage" 1 "olympiadTotalPages" $pages)
-    "path" (printf "difficulty/%s" ($difficulty | urlize))
+  {{ partial "pagination/add-pages.html" (merge $pagination (dict
+    "items" $filtered
+    "basePath" (printf "difficulty/%s" ($difficulty | urlize))
+    "content" (printf "Problems filtered by difficulty `%s`." $difficulty)
+    "params" (dict "usekatex" true "olympiadDifficulty" $difficulty)
     "title" "Olympiad"
-  ) }}
-  {{ range seq 2 $pages }}
-    {{ $pageNum := . }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadDifficulty" $difficulty "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-      "path" (printf "difficulty/%s/page/%d" ($difficulty | urlize) $pageNum)
-      "title" "Olympiad"
-    ) }}
-  {{ end }}
+  )) }}
 {{ end }}
 
 {{ range $allGrades }}
@@ -159,30 +115,13 @@
       {{ $filtered = $filtered | append . }}
     {{ end }}
   {{ end }}
-  {{ $count := len $filtered }}
-  {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-  {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by level `%s`." $grade) }}
-  {{ $adapter.AddPage (dict
-    "content" $content
-    "kind" "page"
-    "layout" "list"
-    "type" "olympiad"
-    "params" (dict "usekatex" true "olympiadGrade" $grade "olympiadPage" 1 "olympiadTotalPages" $pages)
-    "path" (printf "grade/%s" ($grade | urlize))
+  {{ partial "pagination/add-pages.html" (merge $pagination (dict
+    "items" $filtered
+    "basePath" (printf "grade/%s" ($grade | urlize))
+    "content" (printf "Problems filtered by level `%s`." $grade)
+    "params" (dict "usekatex" true "olympiadGrade" $grade)
     "title" "Olympiad"
-  ) }}
-  {{ range seq 2 $pages }}
-    {{ $pageNum := . }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadGrade" $grade "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-      "path" (printf "grade/%s/page/%d" ($grade | urlize) $pageNum)
-      "title" "Olympiad"
-    ) }}
-  {{ end }}
+  )) }}
 {{ end }}
 
 {{ range $allGrades }}
@@ -195,30 +134,13 @@
         {{ $filtered = $filtered | append . }}
       {{ end }}
     {{ end }}
-    {{ $count := len $filtered }}
-    {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-    {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by level `%s` and difficulty `%s`." $grade $difficulty) }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadGrade" $grade "olympiadDifficulty" $difficulty "olympiadPage" 1 "olympiadTotalPages" $pages)
-      "path" (printf "grade/%s/difficulty/%s" ($grade | urlize) ($difficulty | urlize))
+    {{ partial "pagination/add-pages.html" (merge $pagination (dict
+      "items" $filtered
+      "basePath" (printf "grade/%s/difficulty/%s" ($grade | urlize) ($difficulty | urlize))
+      "content" (printf "Problems filtered by level `%s` and difficulty `%s`." $grade $difficulty)
+      "params" (dict "usekatex" true "olympiadGrade" $grade "olympiadDifficulty" $difficulty)
       "title" "Olympiad"
-    ) }}
-    {{ range seq 2 $pages }}
-      {{ $pageNum := . }}
-      {{ $adapter.AddPage (dict
-        "content" $content
-        "kind" "page"
-        "layout" "list"
-        "type" "olympiad"
-        "params" (dict "usekatex" true "olympiadGrade" $grade "olympiadDifficulty" $difficulty "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-        "path" (printf "grade/%s/difficulty/%s/page/%d" ($grade | urlize) ($difficulty | urlize) $pageNum)
-        "title" "Olympiad"
-      ) }}
-    {{ end }}
+    )) }}
   {{ end }}
 {{ end }}
 
@@ -232,30 +154,13 @@
         {{ $filtered = $filtered | append . }}
       {{ end }}
     {{ end }}
-    {{ $count := len $filtered }}
-    {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-    {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by tag `%s` and level `%s`." $tag $grade) }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade "olympiadPage" 1 "olympiadTotalPages" $pages)
-      "path" (printf "tags/%s/grade/%s" ($tag | urlize) ($grade | urlize))
+    {{ partial "pagination/add-pages.html" (merge $pagination (dict
+      "items" $filtered
+      "basePath" (printf "tags/%s/grade/%s" ($tag | urlize) ($grade | urlize))
+      "content" (printf "Problems filtered by tag `%s` and level `%s`." $tag $grade)
+      "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade)
       "title" "Olympiad"
-    ) }}
-    {{ range seq 2 $pages }}
-      {{ $pageNum := . }}
-      {{ $adapter.AddPage (dict
-        "content" $content
-        "kind" "page"
-        "layout" "list"
-        "type" "olympiad"
-        "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-        "path" (printf "tags/%s/grade/%s/page/%d" ($tag | urlize) ($grade | urlize) $pageNum)
-        "title" "Olympiad"
-      ) }}
-    {{ end }}
+    )) }}
   {{ end }}
 {{ end }}
 
@@ -269,30 +174,13 @@
         {{ $filtered = $filtered | append . }}
       {{ end }}
     {{ end }}
-    {{ $count := len $filtered }}
-    {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-    {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by tag `%s` and difficulty `%s`." $tag $difficulty) }}
-    {{ $adapter.AddPage (dict
-      "content" $content
-      "kind" "page"
-      "layout" "list"
-      "type" "olympiad"
-      "params" (dict "usekatex" true "olympiadTag" $tag "olympiadDifficulty" $difficulty "olympiadPage" 1 "olympiadTotalPages" $pages)
-      "path" (printf "tags/%s/difficulty/%s" ($tag | urlize) ($difficulty | urlize))
+    {{ partial "pagination/add-pages.html" (merge $pagination (dict
+      "items" $filtered
+      "basePath" (printf "tags/%s/difficulty/%s" ($tag | urlize) ($difficulty | urlize))
+      "content" (printf "Problems filtered by tag `%s` and difficulty `%s`." $tag $difficulty)
+      "params" (dict "usekatex" true "olympiadTag" $tag "olympiadDifficulty" $difficulty)
       "title" "Olympiad"
-    ) }}
-    {{ range seq 2 $pages }}
-      {{ $pageNum := . }}
-      {{ $adapter.AddPage (dict
-        "content" $content
-        "kind" "page"
-        "layout" "list"
-        "type" "olympiad"
-        "params" (dict "usekatex" true "olympiadTag" $tag "olympiadDifficulty" $difficulty "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-        "path" (printf "tags/%s/difficulty/%s/page/%d" ($tag | urlize) ($difficulty | urlize) $pageNum)
-        "title" "Olympiad"
-      ) }}
-    {{ end }}
+    )) }}
   {{ end }}
 {{ end }}
 
@@ -308,30 +196,13 @@
           {{ $filtered = $filtered | append . }}
         {{ end }}
       {{ end }}
-      {{ $count := len $filtered }}
-      {{ $pages := cond (gt $count 0) (div (add $count (sub $pageSize 1)) $pageSize) 1 }}
-      {{ $content := dict "mediaType" "text/markdown" "value" (printf "Problems filtered by tag `%s`, level `%s`, and difficulty `%s`." $tag $grade $difficulty) }}
-      {{ $adapter.AddPage (dict
-        "content" $content
-        "kind" "page"
-        "layout" "list"
-        "type" "olympiad"
-        "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade "olympiadDifficulty" $difficulty "olympiadPage" 1 "olympiadTotalPages" $pages)
-        "path" (printf "tags/%s/grade/%s/difficulty/%s" ($tag | urlize) ($grade | urlize) ($difficulty | urlize))
+      {{ partial "pagination/add-pages.html" (merge $pagination (dict
+        "items" $filtered
+        "basePath" (printf "tags/%s/grade/%s/difficulty/%s" ($tag | urlize) ($grade | urlize) ($difficulty | urlize))
+        "content" (printf "Problems filtered by tag `%s`, level `%s`, and difficulty `%s`." $tag $grade $difficulty)
+        "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade "olympiadDifficulty" $difficulty)
         "title" "Olympiad"
-      ) }}
-      {{ range seq 2 $pages }}
-        {{ $pageNum := . }}
-        {{ $adapter.AddPage (dict
-          "content" $content
-          "kind" "page"
-          "layout" "list"
-          "type" "olympiad"
-          "params" (dict "usekatex" true "olympiadTag" $tag "olympiadGrade" $grade "olympiadDifficulty" $difficulty "olympiadPage" $pageNum "olympiadTotalPages" $pages)
-          "path" (printf "tags/%s/grade/%s/difficulty/%s/page/%d" ($tag | urlize) ($grade | urlize) ($difficulty | urlize) $pageNum)
-          "title" "Olympiad"
-        ) }}
-      {{ end }}
+      )) }}
     {{ end }}
   {{ end }}
 {{ end }}

@@ -1,0 +1,19 @@
+{{- $paths := .pagination.paths -}}
+{{- $currentPage := .pagination.currentPage -}}
+{{- $totalPages := len $paths -}}
+{{ if gt $totalPages 1 }}
+  <nav class="{{ .class }} list-pagination">
+    {{ if gt $currentPage 1 }}
+      <a href="{{ printf "%s/" (index $paths (sub $currentPage 2)) | relURL }}" class="list-page-nav">prev</a>
+    {{ end }}
+    <span class="list-page-numbers">
+      {{ range $index, $path := $paths }}
+        {{ $page := add $index 1 }}
+        <a href="{{ printf "%s/" $path | relURL }}" class="list-page-link"{{ if eq $page $currentPage }} aria-current="page"{{ end }}>{{ $page }}</a>
+      {{ end }}
+    </span>
+    {{ if lt $currentPage $totalPages }}
+      <a href="{{ printf "%s/" (index $paths $currentPage) | relURL }}" class="list-page-nav">next</a>
+    {{ end }}
+  </nav>
+{{ end }}

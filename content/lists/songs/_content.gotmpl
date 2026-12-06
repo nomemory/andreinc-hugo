@@ -1,4 +1,4 @@
-{{ $adapter := . }}
+{{ $pagination := dict "adapter" . "layout" "songs-list" "pageParam" "entryPage" "totalPagesParam" "entryTotalPages" }}
 {{ $allEntries := sort site.Data.songs.entries "title" }}
 {{ $allGenres := slice }}
 {{ range $allEntries }}
@@ -8,22 +8,11 @@
 {{ end }}
 {{ $allGenres = $allGenres | uniq | sort }}
 
-{{ $pageSize := 50 }}
-{{ $totalEntries := len $allEntries }}
-{{ $totalPages := div (add $totalEntries (sub $pageSize 1)) $pageSize }}
-
-{{ range seq 2 $totalPages }}
-  {{ $pageNum := . }}
-  {{ $page := dict
-    "content" (dict "mediaType" "text/markdown" "value" "A filterable list of favorite songs.")
-    "kind" "page"
-    "layout" "songs-list"
-    "params" (dict "entryPage" $pageNum "entryTotalPages" $totalPages)
-    "path" (printf "page/%d" $pageNum)
-    "title" "Favorite Songs"
-  }}
-  {{ $adapter.AddPage $page }}
-{{ end }}
+{{ partial "pagination/add-pages.html" (merge $pagination (dict
+  "items" $allEntries
+  "content" "A filterable list of favorite songs."
+  "title" "Favorite Songs"
+)) }}
 
 {{ range $allGenres }}
   {{ $genre := . }}
@@ -33,32 +22,11 @@
       {{ $genreEntries = $genreEntries | append . }}
     {{ end }}
   {{ end }}
-  {{ $genreTotal := len $genreEntries }}
-  {{ $genrePages := div (add $genreTotal (sub $pageSize 1)) $pageSize }}
-  {{ $content := dict
-    "mediaType" "text/markdown"
-    "value" (printf "A filterable list of favorite songs.\n\nSongs tagged with `%s`." $genre)
-  }}
-  {{ $page := dict
-    "content" $content
-    "kind" "page"
-    "layout" "songs-list"
-    "params" (dict "entryGenre" $genre "entryPage" 1 "entryTotalPages" $genrePages)
-    "path" ($genre | urlize)
+  {{ partial "pagination/add-pages.html" (merge $pagination (dict
+    "items" $genreEntries
+    "basePath" ($genre | urlize)
+    "content" (printf "A filterable list of favorite songs.\n\nSongs tagged with `%s`." $genre)
+    "params" (dict "entryGenre" $genre)
     "title" (printf "#%s" $genre)
-  }}
-  {{ $adapter.AddPage $page }}
-
-  {{ range seq 2 $genrePages }}
-    {{ $pageNum := . }}
-    {{ $extraPage := dict
-      "content" $content
-      "kind" "page"
-      "layout" "songs-list"
-      "params" (dict "entryGenre" $genre "entryPage" $pageNum "entryTotalPages" $genrePages)
-      "path" (printf "%s/page/%d" ($genre | urlize) $pageNum)
-      "title" (printf "#%s" $genre)
-    }}
-    {{ $adapter.AddPage $extraPage }}
-  {{ end }}
+  )) }}
 {{ end }}
