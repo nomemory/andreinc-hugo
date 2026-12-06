@@ -2,7 +2,7 @@
 date = '2024-04-24'
 draft = false
 title = 'The Sinusoidal Tetris'
-categories = ['math']
+categories = ['math', 'programming']
 tags = ['fourier']
 usekatex = true
 +++

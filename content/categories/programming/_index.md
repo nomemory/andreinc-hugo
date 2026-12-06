@@ -12,7 +12,7 @@ Some time ago, I was writing lots of software both professionally and recreation
 - [microblog-c](https://github.com/nomemory/microblog-c) - a small blogging engine that makes your blog an executable;
 - [lc3-vm](https://github.com/nomemory/lc3-vm) - an LC3 virtual machine implementation in a few lines of C code;
 - [integers-snake](https://github.com/nomemory/integers-snake) - a snake game in C with a twist (all the memory is compressed into 4 integers);
-- [SinusoidalTetris](http://localhost:1313/2024/04/24/the-sinusoidal-tetris/) - a Tetris game with sinusoids.
+- [SinusoidalTetris](/2024/04/24/the-sinusoidal-tetris/) - a Tetris game with sinusoids.
 
 ---
 
