@@ -17,5 +17,3 @@ Sixteen years later, I still have the blog, which is probably the part of that p
 I got plenty of things wrong about the future. There were years when I barely touched the blog. Now I write things here that would have baffled the teenager who thought he’d write about programming forever. I could live with being wrong. I’d make a few assumptions, do something, and see how it went. Usually enough of those assumptions held up for me to get somewhere.
 
 I can’t compute the future with AI in it. It adds too many anomalies, too many inconsistencies, too many unknowns to the mental systems I’ve built over the years. I find it hard to predict what might happen and harder still to make plans. It frustrates me, and it makes me a little nervous. Or anxious. I don’t know.
-
-P.S. I wrote this entire post without touching the keyboard. I dictated it to ChatGPT, and every edit or addition after that was part of the conversation. I even asked it to commit the post and push it live the same way, by speaking.
