@@ -11,6 +11,9 @@
       {{ $frontMatter = index $parts 1 }}
     {{ end }}
     {{ $meta := transform.Unmarshal $frontMatter }}
+    {{ if and $meta.draft (not $.Site.BuildDrafts) }}
+      {{ continue }}
+    {{ end }}
     {{ $problemMeta = $problemMeta | append (dict
       "slug" $slug
       "code" ($meta.code | default $slug)
