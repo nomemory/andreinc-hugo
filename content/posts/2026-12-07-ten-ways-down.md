@@ -1,6 +1,6 @@
 +++
 date = '2026-12-07'
-draft = true
+draft = false
 title = 'The Good-Enough Brachistochrone'
 slug = 'ten-ways-down'
 categories = ['math', 'arcade', 'programming']
