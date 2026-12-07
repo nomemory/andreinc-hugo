@@ -1,22 +1,31 @@
 <div style="position: relative; width: 100%; font-family: monospace; user-select: none;">
-    <div id="golSelector" style="display: flex; gap: 12px; overflow-x: auto; padding: 10px 0; background: transparent; scrollbar-width: none; -ms-overflow-style: none;">
-    </div>
+    <div id="golSelector" class="gol-selector" role="group" aria-label="Arcade modes"></div>
 
     <canvas id="gameOfLife" style="display: block; width: 100%; height: 100px; background: #F5F5F5; cursor: crosshair; border: 1px solid #000; box-sizing: border-box;"></canvas>
 </div>
 
 <style>
-    #golSelector::-webkit-scrollbar { display: none; }
+    .gol-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 12px;
+        padding: 3px 0;
+    }
     .gol-link {
+        flex: 0 0 auto;
+        min-height: 26px;
+        padding: 0 2px;
+        border: 0;
+        background: transparent;
         white-space: nowrap;
+        font: inherit;
         font-size: 11px;
-        color: #888;
+        color: #666;
         cursor: pointer;
-        text-decoration: none;
-        transition: color 0.2s ease;
     }
     .gol-link:hover { color: #333; text-decoration: underline; }
-    .gol-link.active {
+    .gol-link:focus-visible { outline: 1px solid currentColor; outline-offset: -1px; }
+    .gol-link[aria-pressed="true"] {
         color: #000;
         font-weight: bold;
         text-decoration: none;
@@ -24,7 +33,9 @@
     }
 </style>
 
-<script>
+<script type="module">
+import { visualModes } from {{ "js/arcade-visuals.js" | relURL }};
+
 (function () {
     const initGame = () => {
         const canvas = document.getElementById("gameOfLife");
@@ -38,6 +49,7 @@
         let modeIndex, gen = 0, isVisible = false;
         let mouse = { x: 0, y: 0, over: false };
         let arc = {}; 
+        let visual;
 
         const SHAPES = [
             { s: [[1, 1, 1, 1]], c: "#222" },
@@ -53,34 +65,34 @@
             { name: "Game of Life", s: [2, 3], b: [3], d: 0.15, c: [0, 0, 0], t: "ca" },
             { name: "HighLife", s: [2, 3], b: [3, 6], d: 0.12, c: [80, 80, 80], t: "ca" },
             { name: "Maze", s: [1, 2, 3, 4, 5], b: [3], d: 0.05, c: [60, 60, 60], t: "ca" },
-            { name: "Day & Night", s: [3, 4, 6, 7, 8], b: [3, 6, 7, 8], d: 0.45, c: [40, 40, 40], t: "ca" },
-            { name: "Walled Cities", s: [2, 3, 4, 5], b: [4, 5, 6, 7, 8], d: 0.2, c: [100, 100, 100], t: "ca" },
+            { name: "Night", s: [3, 4, 6, 7, 8], b: [3, 6, 7, 8], d: 0.45, c: [40, 40, 40], t: "ca" },
+            { name: "Walls", s: [2, 3, 4, 5], b: [4, 5, 6, 7, 8], d: 0.2, c: [100, 100, 100], t: "ca" },
             { name: "Snake", t: "snake" },
             { name: "Pong", t: "pong" },
             { name: "Tetris", t: "tetris" },
             { name: "Breakout", t: "breakout" },
             { name: "Frogger", t: "frog" },
-            { name: "Tron", t: "tron" }
+            { name: "Tron", t: "tron" },
+            ...visualModes,
         ];
 
         modeIndex = Math.floor(Math.random() * MODES.length);
 
-        MODES.forEach((m, i) => {
-            const link = document.createElement("div");
+        const modeButtons = MODES.map((m, i) => {
+            const link = document.createElement("button");
+            link.type = "button";
             link.className = "gol-link";
             link.innerText = "#" + m.name.toLowerCase().replace(/\s+/g, "");
+            link.setAttribute("aria-label", m.name);
             link.onclick = () => { modeIndex = i; seed(); };
             selector.appendChild(link);
+            return link;
         });
 
         const updateUI = () => {
-            document.querySelectorAll(".gol-link").forEach((p, i) => {
-                p.classList.toggle("active", i === modeIndex);
+            modeButtons.forEach((button, i) => {
+                button.setAttribute("aria-pressed", String(i === modeIndex));
             });
-            const activeLink = selector.children[modeIndex];
-            if (activeLink) {
-                selector.scrollTo({ left: activeLink.offsetLeft - 20, behavior: "smooth" });
-            }
         };
 
         const initSnake = () => {
@@ -382,10 +394,16 @@
             canvas.height = canvas.clientHeight;
             cols = Math.floor(canvas.width / res);
             rows = Math.floor(canvas.height / res);
+            gen = 0;
+            visual = undefined;
+
+            if (m.create && canvas.width && canvas.height) {
+                visual = m.create(ctx, canvas.width, canvas.height);
+                return;
+            }
 
             if (cols <= 0 || rows <= 0) return;
 
-            gen = 0;
             grid = Array.from({ length: cols }, () => Array.from({ length: rows }, () => (m.d && Math.random() < m.d ? 1.0 : 0.0)));
 
             switch (m.t) {
@@ -404,7 +422,14 @@
         };
 
         seed();
-        canvas.onclick = (e) => { e.preventDefault(); seed(); };
+        canvas.onclick = (e) => {
+            if (!visual) {
+                seed();
+                return;
+            }
+            const bounds = canvas.getBoundingClientRect();
+            visual.tap(e.clientX - bounds.left, e.clientY - bounds.top);
+        };
         canvas.onmousemove = (e) => {
             const r = canvas.getBoundingClientRect();
             mouse.x = e.clientX - r.left;
@@ -417,12 +442,15 @@
             isVisible = entries[0].isIntersecting;
         }, { threshold: 0.1 });
         observer.observe(canvas);
+        new ResizeObserver(() => {
+            if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) seed();
+        }).observe(canvas);
 
         let lastUpdate = 0;
         
         function play(t) {
             const m = MODES[modeIndex];
-            const speed = m.t === "ca" ? 100 : 45;
+            const speed = m.interval ?? (m.t === "ca" ? 100 : 45);
             
             if (isVisible && t - lastUpdate > speed) {
                 lastUpdate = t;
@@ -446,11 +474,14 @@
                     case "tron": updateTron(); break;
                     case "frog": updateFrogger(); break;
                 }
+                visual?.draw(t, mouse);
 
                 if (mouse.over) {
                     ctx.font = "9px monospace";
                     ctx.fillStyle = "#888";
-                    ctx.fillText("click to restart", mouse.x + 10, mouse.y - 10);
+                    const hint = m.hint ?? "click to restart";
+                    const x = Math.max(3, Math.min(mouse.x + 10, canvas.width - ctx.measureText(hint).width - 3));
+                    ctx.fillText(hint, x, Math.max(10, mouse.y - 10));
                 }
             }
             requestAnimationFrame(play);

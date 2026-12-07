@@ -1,6 +1,6 @@
 {{ partial "styles/base.html" . }}
 
-{{ if or (.HasShortcode "image_popup") .Params.imagePopups }}
+{{ if or (.HasShortcode "image_popup") (.HasShortcode "text_popup") .Params.imagePopups }}
   {{ partial "styles/image-popup.html" . }}
 {{ end }}
 

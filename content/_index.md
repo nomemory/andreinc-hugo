@@ -6,7 +6,7 @@ My name is Andrei Nicolin Ciobanu (pronounced `ahn-DRAY nee-ko-LEEN cho-BAH-noo`
 
 Sometimes the articles have a more personal touch, and you can find them in **[/thoughts](/categories/thoughts/)**. If you want to find out more about me, please check the **[/about](/about/)** page.
 
-Here is a cool **`arcade`**:
+Here is a cool **{{< text_popup text="arcade" message="Analog or digital?" >}}**:
 
 {{< gameoflife >}}
 
