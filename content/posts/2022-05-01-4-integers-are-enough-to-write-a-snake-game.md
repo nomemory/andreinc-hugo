@@ -4,7 +4,7 @@ date = "2022-05-01"
 usekatex = true
 excerpt = "Hash collision generator targeting the default java hash function"
 categories = ["programming"]
-tags = ["c"]
+tags = ["c", "bitwise"]
 +++
 
 > ... actually you can use only 2, but this will make your life a little more miserable.

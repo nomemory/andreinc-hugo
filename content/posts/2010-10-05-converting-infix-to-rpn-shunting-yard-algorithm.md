@@ -4,7 +4,7 @@ date = "2010-10-05"
 usekatex = false
 excerpt = "The shunting-yard algorithm implemented in Java."
 categories = ["programming"]
-tags = ["java", "algorithms"]
+tags = ["java", "algorithms", "rpn"]
 +++
 
 ---

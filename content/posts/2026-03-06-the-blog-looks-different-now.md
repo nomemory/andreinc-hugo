@@ -2,7 +2,7 @@
 date = '2026-03-06'
 draft = false
 title = 'The blog looks different now'
-categories = ['thoughts']
+categories = ['thoughts', 'programming']
 tags = ['blog']
 usekatex = false
 +++

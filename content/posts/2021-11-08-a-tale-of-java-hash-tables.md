@@ -4,7 +4,7 @@ date = "2021-11-08"
 usekatex = true
 excerpt = "Implementing Open Addressing hash tables in Java and benchmarking them vs. HashMap"
 categories = ["programming"]
-tags = ["java", "algorithms"]
+tags = ["java", "algorithms", "data-structures", "hashing"]
 +++
 
 

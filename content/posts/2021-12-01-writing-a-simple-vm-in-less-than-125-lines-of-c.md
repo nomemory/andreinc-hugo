@@ -4,7 +4,7 @@ date = "2021-12-01"
 usekatex = true
 excerpt = "A concise implementation of an lc3 vm"
 categories = ["programming"]
-tags = ["c"]
+tags = ["c", "bitwise"]
 +++
 
 This tutorial is intended for intermediate C developers who want to get some coding practice and, in the process, gain valuable insights into low-level programming and how (some) Virtual Machines operate under the hood. 

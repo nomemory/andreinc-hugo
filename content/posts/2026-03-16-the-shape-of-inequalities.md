@@ -3,7 +3,7 @@ date = '2026-03-16'
 draft = false
 title = 'The Shape of Inequalities'
 categories = ['math']
-tags = ['inequalities']
+tags = ['inequalities', 'geometry', 'visualization']
 usekatex = true
 usethreejs = true
 +++

@@ -4,7 +4,7 @@ date = "2022-03-15"
 usekatex = true
 excerpt = "An implementation of a perfect hashing algorithm in Java"
 categories = ["programming"]
-tags = ["java", "algorithms"]
+tags = ["java", "algorithms", "data-structures", "hashing"]
 +++
 
 > This article explains a straightforward approach for generating *Perfect Hash Functions*, and using them in tandem with a `Map<K,V>` implementation called `ReadOnlyMap<K,V>`. It assumes the reader is already familiar with concepts like hash functions and hash tables. If you want to refresh your knowledge on these two topics, I recommend you read some of my previous articles: [Implementing Hash Tables in C](/2021/10/02/implementing-hash-tables-in-c-part-1) and [A tale of Java Hash Tables](/2021/11/08/a-tale-of-java-hash-tables). 

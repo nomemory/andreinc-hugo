@@ -4,7 +4,7 @@ date = "2011-06-01"
 usekatex = true
 excerpt = "An article describing how to implement a Priority Queue in C."
 categories = ["programming"]
-tags = ["c", "algorithms"]
+tags = ["c", "algorithms", "data-structures"]
 +++
 
 {{<toc>}}

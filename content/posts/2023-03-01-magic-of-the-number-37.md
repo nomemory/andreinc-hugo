@@ -3,7 +3,7 @@ title = "The so-called magic of the number 37"
 date = "2023-03-01"
 usekatex = true
 excerpt = "Debunking a meme"
-categories = ["math"]
+categories = ["math", "thoughts"]
 tags = ["fun"]
 +++
 

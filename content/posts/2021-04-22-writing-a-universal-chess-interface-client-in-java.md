@@ -4,7 +4,7 @@ date = "2021-04-22"
 usekatex = false
 excerpt = "A step-by-step guide on how to implement an UCI client in Java"
 categories = ["programming"]
-tags = ["java"]
+tags = ["java", "chess"]
 +++
 
 {{<toc>}}

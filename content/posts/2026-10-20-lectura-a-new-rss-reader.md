@@ -3,7 +3,7 @@ date = '2026-10-20'
 draft = false
 title = 'Lectura.info: A new RSS reader'
 categories = ["programming"]
-tags = ['programming']
+tags = ['blog']
 usekatex = false
 +++
 

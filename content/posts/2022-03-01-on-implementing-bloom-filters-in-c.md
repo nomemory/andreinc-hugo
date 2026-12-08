@@ -4,7 +4,7 @@ date = "2022-03-15"
 usekatex = true
 excerpt = "A concise implementation of bloom filters in C"
 categories = ["programming"]
-tags = ["c", "algorithms"]
+tags = ["c", "algorithms", "data-structures", "hashing"]
 +++
 
 This article assumes the reader is already familiar with the C programming language and some basic concepts concerning hash functions. The target audience (as is often the case on my blog) is undergrad CS students or seasoned developers who, just like me, haven't learned about Bloom Filters during their University years.

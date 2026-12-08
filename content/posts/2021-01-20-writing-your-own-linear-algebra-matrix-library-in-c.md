@@ -4,7 +4,7 @@ date = "2021-01-20"
 usekatex = true
 excerpt = "A step-by-step guide on how to implement a matrix library in pure C"
 categories = ["programming", "math"]
-tags = ["python", "linear algebra"]
+tags = ["c", "linear algebra"]
 +++
 
 {{<toc>}}

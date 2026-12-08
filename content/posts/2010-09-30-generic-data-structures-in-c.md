@@ -4,7 +4,7 @@ date = "2010-09-30"
 usekatex = false
 excerpt = "A short tutorial on how to write generic code in C."
 categories = ["programming"]
-tags = ["c", "algorithms"]
+tags = ["c", "algorithms", "data-structures"]
 +++
 
 <div class="mp">

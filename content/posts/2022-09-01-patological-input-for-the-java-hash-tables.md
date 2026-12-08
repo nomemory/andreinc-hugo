@@ -4,7 +4,7 @@ date = "2022-09-01"
 usekatex = true
 excerpt = "Hash collision generator targeting the default java hash function"
 categories = ["programming"]
-tags = ["java"]
+tags = ["java", "data-structures", "hashing"]
 +++
 
 

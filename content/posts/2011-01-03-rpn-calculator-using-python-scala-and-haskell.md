@@ -3,7 +3,7 @@ title = "Evaluate RPN expressions using Haskell, Scala, and python"
 date = "2011-01-03"
 usekatex = false
 categories = ["programming"]
-tags = ["java", "scala", "haskell", "algorithms"]
+tags = ["python", "scala", "haskell", "algorithms", "rpn"]
 +++
 
 {{<toc>}}

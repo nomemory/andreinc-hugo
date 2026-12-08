@@ -4,7 +4,7 @@ date = "2022-04-10"
 usekatex = true
 excerpt = "A Binary Blog generator written in C"
 categories = ["programming"]
-tags = ["c"]
+tags = ["c", "blog"]
 +++
 
 {{<toc>}}

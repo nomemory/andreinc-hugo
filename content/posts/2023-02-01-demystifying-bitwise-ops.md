@@ -4,7 +4,7 @@ date = "2023-02-01"
 usekatex = true
 excerpt = "Debunking a meme"
 categories = ["programming"]
-tags = ["c"]
+tags = ["c", "bitwise"]
 aliases = [
     "/2023/02/01/demystifying-bitwise-ops"
 ]

@@ -3,7 +3,7 @@ title = "On the question of why?"
 date = "2023-06-27"
 usekatex = true
 categories = ["thoughts"]
-tags = ["observed"]
+tags = ["philosophy"]
 +++
 
 There’s [this](http://www.youtube.com/watch?v=36GT2zI8lVA) famous video on YouTube featuring Richard Feynman and a reporter. The reporter asks the physicist: *“Why do two magnets repel or attract one another?”* Feynman, instead of directly schooling the audience on magnetism, electricity, electromagnetic fields, electrons, ferromagnetic materials, Maxwell’s Equations, and everything in between, goes on a brilliant small tirade about Aliens and Aunt Minnie going to the hospital. [00:01:03]

@@ -3,7 +3,7 @@ date = '2024-04-24'
 draft = false
 title = 'The Sinusoidal Tetris'
 categories = ['math', 'programming']
-tags = ['fourier']
+tags = ['fourier', 'game-design']
 usekatex = true
 +++
 

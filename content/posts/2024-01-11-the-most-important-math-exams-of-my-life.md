@@ -2,7 +2,8 @@
 date = '2024-01-11'
 draft = false
 title = 'The math exams of my life'
-categories = ['math']
+categories = ['math', 'thoughts']
+tags = ['math-education']
 usekatex = true
 aliases = [
     "/2024/01/09/the-most-important-math-exams-of-my-life"

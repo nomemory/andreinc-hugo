@@ -1,7 +1,7 @@
 +++
 title = 'Arcade'
 outputs = ['HTML']
-aliases = ['/games/']
+aliases = ['/games/', '/categories/arcade/']
 
 [menus.main]
 identifier = 'arcade'

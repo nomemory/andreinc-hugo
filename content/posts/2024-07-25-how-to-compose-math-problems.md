@@ -3,7 +3,7 @@ date = '2024-07-25'
 draft = false
 title = 'How to compose math problems'
 categories = ['math']
-tags = ['logarithms', 'olympiad']
+tags = ['logarithms', 'olympiad', 'math-education']
 usekatex = true
 +++
 

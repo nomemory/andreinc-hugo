@@ -6,7 +6,7 @@ comments = true
 excerpt = "A selection of 20 math problems from the Romanian Math Olympiad (solutions included)."
 usekatex = true
 categories = ["math"]
-tags = ["olympiad", "inequalities"]
+tags = ["olympiad", "inequalities", "algebra"]
 +++
 
 # Introduction

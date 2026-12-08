@@ -4,7 +4,7 @@ date = "2021-10-02"
 usekatex = true
 excerpt = "Implementing Hash Tables in C"
 categories = ["programming"]
-tags = ["c", "algorithms"]
+tags = ["c", "algorithms", "data-structures", "hashing"]
 aliases = [
     "/2021/10/02/implementing-hash-tables-in-c-part-1"
 ]
