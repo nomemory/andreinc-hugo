@@ -4,4 +4,4 @@
   {{- errorf "text_popup requires text and message: %s" .Position -}}
 {{- end -}}
 {{- $id := printf "text-popup-%s-%d" .Page.File.UniqueID .Ordinal -}}
-<button type="button" class="image-popup-trigger" popovertarget="{{ $id }}" aria-haspopup="dialog">{{ $text }}</button><span id="{{ $id }}" class="image-popup image-popup--text" popover role="dialog" aria-labelledby="{{ $id }}-message"><button type="button" class="image-popup-close" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close pop-up" autofocus></button><span id="{{ $id }}-message">{{ $message }}</span></span>{{- "" -}}
+<button type="button" class="image-popup-trigger" popovertarget="{{ $id }}" aria-haspopup="dialog">{{ $text }}</button><span id="{{ $id }}" class="image-popup image-popup--text" popover role="dialog" aria-labelledby="{{ $id }}-message"{{ with .Get "width" }} style="width: {{ int . }}px"{{ end }}><button type="button" class="image-popup-close" popovertarget="{{ $id }}" popovertargetaction="hide" aria-label="Close pop-up" autofocus></button><span id="{{ $id }}-message">{{ $message }}</span></span>{{- "" -}}
