@@ -3,9 +3,11 @@ import { ballPosition, course, createRound, maxStartingSpeed, newChallenge } fro
 const previewWidth = 216;
 const previewHeight = 86;
 const previewScale = (previewHeight - 8) / course.height;
+const selectedBallColor = "#c62828";
 const start = [course.startX, course.startY];
 const roundCount = 10;
 const winPoints = 5;
+const playbackRate = 1.35;
 
 function makePath(points) {
     const path = new Path2D();
@@ -24,7 +26,7 @@ function drawBall(ctx, [x, y], radius, color) {
     ctx.stroke();
 }
 
-function drawPreview(ctx, path, position) {
+function drawPreview(ctx, path, position, selected) {
     ctx.resetTransform();
     ctx.clearRect(0, 0, previewWidth, previewHeight);
     const center = (previewWidth - course.width * previewScale) / 2;
@@ -32,7 +34,7 @@ function drawPreview(ctx, path, position) {
     ctx.lineWidth = 4;
     ctx.strokeStyle = "#777";
     ctx.stroke(path);
-    drawBall(ctx, position, 15, "#222");
+    drawBall(ctx, position, 15, selected ? selectedBallColor : "#222");
 }
 
 function setupGravityRace(figure) {
@@ -118,11 +120,14 @@ function setupGravityRace(figure) {
             const slot = round?.finishSlots.get(i);
             const parked = slot && elapsed >= round.balls[i].finishTime;
             const point = parked ? slot : positions[i];
-            drawBall(ctx, point, i === highlighted || i === winner ? 6.1 : 4.7, i === winner || i === highlighted ? "#171717" : "#5c5c5c");
+            const selected = i === highlighted;
+            const emphasized = selected || i === winner;
+            const color = selected ? selectedBallColor : (emphasized ? "#171717" : "#5c5c5c");
+            drawBall(ctx, point, emphasized ? 6.1 : 4.7, color);
         }
 
         for (const [i, card] of cards.entries()) {
-            drawPreview(card.ctx, paths[i], positions[i]);
+            drawPreview(card.ctx, paths[i], positions[i], i === highlighted);
             card.button.toggleAttribute("data-winner", i === winner);
             const ball = round?.balls[i];
             let outcome = "";
@@ -186,7 +191,7 @@ function setupGravityRace(figure) {
     }
 
     function animate(now) {
-        elapsed += Math.min(0.1, (now - (previousFrame ?? now)) / 1000) * 1.8;
+        elapsed += Math.min(0.1, (now - (previousFrame ?? now)) / 1000) * playbackRate;
         previousFrame = now;
         draw();
         if (elapsed < round.duration) {

@@ -3,7 +3,7 @@ date = '2024-11-18'
 draft = false
 title = 'A joke in approximating numbers raised to irrational powers'
 categories = ['math']
-tags = ["fun", "logarithms", "calculus"]
+tags = ["fun", "logarithms", "calculus", "polynomials"]
 usekatex = true
 aliases = [
     "/2024/11/18/a-function-to-approximate-raising-small-numbers-to-small-irrational-powers"

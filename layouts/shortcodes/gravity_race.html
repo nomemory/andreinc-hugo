@@ -103,10 +103,12 @@
   </div>
   <p class="gravity-race-status" role="status" data-race-status>Pick a winner.</p>
   <p class="gravity-race-final" aria-live="polite" data-final-score hidden></p>
-  <canvas class="gravity-race-chart" width="760" height="384" role="img" aria-label="Six balls receive the same push at Alpha and race along different tracks to Omega.">
-    Six balls race from α to Ω. Some turn back at a ridge.
+  <canvas class="gravity-race-chart" width="760" height="384" role="img" aria-label="Eight balls receive the same push at Alpha and race along different tracks to Omega.">
+    Eight balls race from α to Ω. Some turn back at a ridge.
   </canvas>
   <div class="gravity-race-tracks" role="group" aria-label="Pick a winner" data-race-tracks></div>
   <noscript><p>Enable JavaScript to play.</p></noscript>
 </figure>
-<script type="module" src="{{ "js/gravity-race.js" | relURL }}"></script>
+{{ $raceScript := "js/gravity-race.js" }}
+{{ $raceVersion := readFile (printf "static/%s" $raceScript) | sha256 }}
+<script type="module" src="{{ $raceScript | relURL }}?v={{ $raceVersion }}"></script>

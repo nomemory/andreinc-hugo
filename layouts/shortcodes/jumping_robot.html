@@ -1,0 +1,44 @@
+<section class="jump-game" data-jumping-robot aria-label="The Jumping Robot game">
+  <div class="jump-game-top">
+    <label>Puzzle <select data-level></select></label>
+    <span data-completed></span>
+  </div>
+
+  <div class="jump-game-board">
+    <div class="jump-game-track" aria-hidden="true">
+      <div class="jump-game-terrain" data-terrain></div>
+      <div class="jump-game-ghost" data-ghost></div>
+      <div class="jump-game-robot" data-robot><span></span></div>
+      <div class="jump-game-ticks">
+        {{ range seq 0 2 10 }}<span>{{ . }}</span>{{ end }}
+      </div>
+    </div>
+    <div class="jump-game-legend">
+      <span class="jump-game-exit-key">Exit <span data-exit></span></span>
+      <span class="jump-game-hazard-key" data-hazard-key>Hazards <span data-hazards></span></span>
+    </div>
+    <ol class="jump-game-landings" data-landings aria-label="Landing positions">
+      <li><span>Start</span><strong>–</strong></li>
+      {{ range seq 5 }}<li><span>Jump {{ . }}</span><strong>–</strong></li>{{ end }}
+    </ol>
+  </div>
+
+  <div class="jump-game-formula-bar">
+    <p class="jump-game-formula" data-formula></p>
+    <span data-preview></span>
+  </div>
+  <div class="jump-game-controls">
+    <label><span>Multiplier <i>a</i> <output data-a-value></output></span><input type="range" data-a></label>
+    <label><span>Offset <i>b</i> <output data-b-value></output></span><input type="range" data-b></label>
+  </div>
+
+  <div class="jump-game-actions">
+    <button type="button" class="jump-game-run" data-run>Run 5 jumps</button>
+    <button type="button" data-next hidden>Next puzzle</button>
+  </div>
+  <p class="jump-game-status" data-status role="status">Land in the exit on jump five.</p>
+  <details><summary>Hint</summary><p data-hint></p></details>
+  <noscript><p>Enable JavaScript to play.</p></noscript>
+</section>
+{{ $game := resources.Get "js/jumping-robot.js" | js.Build (dict "format" "esm") | fingerprint }}
+<script type="module" src="{{ $game.RelPermalink }}"></script>

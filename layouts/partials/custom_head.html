@@ -42,6 +42,11 @@ var sc_remove_link=1;
     <script src="{{ $js.RelPermalink }}" defer></script>
 {{ end }}
 
+{{ if .HasShortcode "jumping_robot" }}
+    {{ $css := resources.Get "css/jumping-robot.css" | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+
 {{ range .Params.customJS }}
     <script src="{{ . }}"></script>
 {{ end }}

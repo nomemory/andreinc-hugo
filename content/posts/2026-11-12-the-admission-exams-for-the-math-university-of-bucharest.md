@@ -3,7 +3,7 @@ date = '2026-11-12'
 draft = true
 title = 'The University of Bucharest Mathematics Entrance Exam (2015)'
 categories = ["math"]
-tags = ['algebra', 'analysis', 'geometry', 'math-education']
+tags = ['algebra', 'analysis', 'geometry', 'math-education', 'polynomials']
 usekatex = true
 katexMacros = { '\vv' = '\overrightarrow{#1}' }
 customCSS = ["/css/2026-10-28-bucharest-exam/explorers.css?v=3"]

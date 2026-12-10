@@ -130,32 +130,41 @@ function caustics(ctx, width, height) {
     };
 }
 
-export function raceTrack(point, gravity, color, ball, dash = [], initialSpeed = 0) {
-    const count = 144;
-    const [startX, startY] = point(0);
-    const samples = [{ x: startX, y: startY, time: 0 }];
-    let speed = initialSpeed;
+// Sample more densely near the release point, where a bead can start at rest.
+const defaultRaceSampleCount = 144;
+const defaultRaceSamples = Array.from({ length: defaultRaceSampleCount }, (_, i) => ((i + 1) / defaultRaceSampleCount) ** 2);
 
-    for (let i = 1; i <= count; i++) {
-        // Sample more densely near the release point, where the beads start at rest.
-        const [x, y] = point((i / count) ** 2);
-        const previous = samples[i - 1];
-        const nextSpeed = Math.sqrt(Math.max(0, initialSpeed ** 2 + 2 * gravity * (y - startY)));
+export function raceTrack(point, gravity, color, ball, dash = [], initialSpeed = 0, parameters = defaultRaceSamples) {
+    const [startX, startY] = point(0);
+    const samples = [{ x: startX, y: startY, time: 0, speed: initialSpeed }];
+
+    for (const u of parameters) {
+        const [x, y] = point(u);
+        const previous = samples.at(-1);
+        const speed = Math.sqrt(Math.max(0, initialSpeed ** 2 + 2 * gravity * (y - startY)));
         // On each straight segment the acceleration is constant.
-        const time = previous.time + 2 * Math.hypot(x - previous.x, y - previous.y) / (speed + nextSpeed);
-        samples.push({ x, y, time });
-        speed = nextSpeed;
+        const time = previous.time + 2 * Math.hypot(x - previous.x, y - previous.y) / (previous.speed + speed);
+        samples.push({ x, y, time, speed });
     }
 
-    return { samples, finishTime: samples[count].time, color, ball, dash };
+    return { samples, finishTime: samples.at(-1).time, color, ball, dash };
 }
 
 export function racePosition(samples, elapsed) {
-    let index = 1;
-    while (index < samples.length - 1 && samples[index].time < elapsed) index++;
-    const start = samples[index - 1];
-    const end = samples[index];
-    const progress = Math.min(1, (elapsed - start.time) / (end.time - start.time));
+    let lower = 0;
+    let upper = samples.length - 1;
+    while (upper - lower > 1) {
+        const middle = Math.floor((lower + upper) / 2);
+        if (samples[middle].time < elapsed) lower = middle;
+        else upper = middle;
+    }
+    const start = samples[lower];
+    const end = samples[upper];
+    const duration = end.time - start.time;
+    const timeFraction = Math.max(0, Math.min(1, (elapsed - start.time) / duration));
+    const speed = start.speed + (end.speed - start.speed) * timeFraction;
+    // The distance fraction uses the average speed so far, relative to the segment average.
+    const progress = timeFraction * (start.speed + speed) / (start.speed + end.speed);
     return [start.x + (end.x - start.x) * progress, start.y + (end.y - start.y) * progress];
 }
 

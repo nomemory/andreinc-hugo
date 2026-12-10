@@ -2,7 +2,8 @@
 date = '2026-12-07'
 draft = false
 title = 'The Good-Enough Brachistochrone'
-slug = 'ten-ways-down'
+slug = 'the-good-enough-brachistochrone'
+aliases = ['/2026/12/07/ten-ways-down/']
 categories = ['math', 'programming']
 tags = ['calculus', 'game-design', 'fun']
 +++
