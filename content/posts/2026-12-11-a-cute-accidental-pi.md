@@ -1,6 +1,6 @@
 +++
 date = '2026-12-11'
-draft = true
+draft = false
 title = 'A cute "accidental pi"'
 slug = 'a-cute-accidental-pi'
 categories = ['math']
