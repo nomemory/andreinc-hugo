@@ -6,6 +6,7 @@ slug = 'a-cute-accidental-pi'
 categories = ['math']
 tags = ['analysis', 'integrals']
 usekatex = true
+customCSS = ['/css/2026-12-11-a-cute-accidental-pi/math.css']
 +++
 
 While randomly browsing a [Gemini capsule](https://en.wikipedia.org/wiki/Gemini_(protocol)), I found an *accidental $\pi$* in [this short article](https://portal.mozz.us/gemini/jsreed5.org/math/20260409-an-elegant-arctangent-formula/index.gmi).
@@ -28,8 +29,9 @@ Using the addition formulas and factoring out the cosines gives
 
 $$
 \begin{aligned}
-\sin(A+B+C)
-&=\sin(A+B)\cos C+\cos(A+B)\sin C \\
+&\sin(A+B+C) \\
+&=\sin(A+B)\cos C \\
+&\quad+\cos(A+B)\sin C \\
 &=\cos A\cos B\cos C\,(a+b+c-abc) \\
 &=0.
 \end{aligned}
@@ -44,7 +46,7 @@ Let's explore this problem a little more and play with the numbers.
 Solving $a+b+c=abc$ for $c$ gives the following identity for $a,b>0$ with $ab>1$.
 
 $$
-\arctan(a)+\arctan(b)+\arctan(\frac{a+b}{ab-1}) = \pi
+\arctan(a)+\arctan(b)+\arctan\left(\frac{a+b}{ab-1}\right) = \pi
 $$
 
 Since $\pi$ accidentally appears for all these triplets, we can get creative with the values we pick for $a$ and $b$ and see if we can find nicer numbers.
@@ -52,15 +54,15 @@ Since $\pi$ accidentally appears for all these triplets, we can get creative wit
 So what if we pick $a=\frac{1}{x}$ and $b=x+1$ with $x>0$? Then $c=\frac{\frac{1}{x}+x+1}{\frac{x+1}{x}-1}=x^2+x+1$, and the triplet $(\frac{1}{x}, x+1, x^2+x+1)$ gives us an *accidental $\pi$*.
 
 $$
-\arctan\left(\frac{1}{x}\right) + \arctan(x+1) + \arctan(x^2+x+1) = \pi
+\arctan\left(\frac{1}{x}\right) + \arctan\left(x+1\right) + \arctan\left(x^2+x+1\right) = \pi
 $$
 
 In a universe where an IQ of 200 is nothing to brag about, these nine triplets would probably make a good warm-up question.
 
 $$
 \begin{array}{ccc}
-(1,2,3) & \left(\frac{1}{2},3,7\right) & \left(\frac{1}{3},4,13\right) \\
-\left(\frac{1}{4},5,21\right) & \left(\frac{1}{5},6,31\right) & \left(\frac{1}{6},7,43\right) \\
+(1,2,3) & \left(\frac{1}{2},3,7\right) & \left(\frac{1}{3},4,13\right) \\[0.25em]
+\left(\frac{1}{4},5,21\right) & \left(\frac{1}{5},6,31\right) & \left(\frac{1}{6},7,43\right) \\[0.25em]
 \left(\frac{1}{7},8,57\right) & \left(\frac{1}{8},9,73\right) & \left(\frac{1}{9},10,91\right)
 \end{array}
 $$
@@ -68,6 +70,8 @@ $$
 *What do these triplets have in common?*
 
 For $x=1,2,\ldots,9$, we get
+
+<div class="pi-examples">
 
 $$
 \begin{aligned}
@@ -82,6 +86,8 @@ $$
 \arctan\left(\frac{1}{9}\right) + \arctan(10) + \arctan(91) &= \pi
 \end{aligned}
 $$
+
+</div>
 
 ---
 
@@ -102,14 +108,15 @@ But you know what? I don't necessarily like this condition $a+b+c=abc$. Can we s
 Let's take three positive numbers $x,y,z$ and scale them by the same factor $k>0$. If $a=kx$, $b=ky$, and $c=kz$, the condition we want to get rid of becomes
 
 $$
-k(x+y+z)=k^3 xyz \implies k = \sqrt{\frac{x+y+z}{xyz}}
+k\left(x+y+z\right)=k^3 xyz \implies k = \sqrt{\frac{x+y+z}{xyz}}
 $$
 
 Substituting this value of $k$ into the arctangent sum gives
 
 $$
 \begin{aligned}
-\pi &= \arctan(kx)+\arctan(ky)+\arctan(kz) \\
+\pi &= \arctan(kx)+\arctan(ky) \\
+    &\quad + \arctan(kz) \\
     &= \sum_{\text{cyc}} \arctan\left(\sqrt{\frac{x(x+y+z)}{yz}}\right).
 \end{aligned}
 $$
@@ -117,7 +124,7 @@ $$
 Or, if we write $S=x+y+z$ and $P=xyz$, then for any $x,y,z>0$ we have
 
 $$
-\arctan(x\cdot\sqrt{\frac{S}{P}})+\arctan(y\cdot\sqrt{\frac{S}{P}})+\arctan(z\cdot\sqrt{\frac{S}{P}}) = \pi
+\arctan\left(x\cdot\sqrt{\frac{S}{P}}\right)+\arctan\left(y\cdot\sqrt{\frac{S}{P}}\right)+\arctan\left(z\cdot\sqrt{\frac{S}{P}}\right) = \pi
 $$
 
 ---
@@ -141,7 +148,7 @@ $$
 Move the last two arctangents to the right-hand side.
 
 $$
-\arctan(kx)+\arctan(ky)=\pi - [\arctan(kz)+\arctan(kt)]
+\arctan(kx)+\arctan(ky)=\pi - \left[\arctan(kz)+\arctan(kt)\right]
 $$
 
 Both sides are in $(0,\pi)$, where cotangent is one-to-one. Taking cotangents on both sides, applying the two formulas, and cancelling a common factor of $1/k$ gives
@@ -154,7 +161,7 @@ Cross-multiplying and collecting the $k^2$ terms gives
 
 $$
 \begin{aligned}
-k^2\bigl(xy(z+t)+zt(x+y)\bigr)&=x+y+z+t,\\
+k^2&=\frac{x+y+z+t}{xy(z+t)+zt(x+y)},\\
 k&=\sqrt{\frac{x+y+z+t}{xyz+xyt+xzt+yzt}}.
 \end{aligned}
 $$
@@ -162,7 +169,7 @@ $$
 So to *accidentally* obtain $\pi$ from four positive numbers, we just need to scale them by this factor and add their arctangents.
 
 $$
-\sum_{\text{cyc}} \arctan\left(x\sqrt{\frac{x+y+z+t}{xyz+xyt+xzt+yzt}}\right)=\pi
+\sum_{\text{cyc}} \arctan(kx)=\pi
 $$
 
 ---
@@ -180,3 +187,5 @@ Each term is continuous and strictly increasing in $k$, and each tends to $\frac
 For $n\ge 3$, that limit is greater than $\pi$, so there's some finite $K>0$ with $F(K)>\pi$. By the intermediate value theorem, $F(k)=\pi$ for some $k$ between $0$ and $K$. Since $F$ is strictly increasing, it can hit $\pi$ only once.
 
 I can now end this short writing by letting the reader know that finding that $k$ (that we know to exist) for $n \geq 3$ positive numbers is an exercise left to ... the reader. 
+
+
