@@ -175,7 +175,7 @@ $$
 F(k)=\sum_{j=1}^{n}\arctan(kx_j),\qquad k\ge 0.
 $$
 
-Each term is continuous and strictly increasing in $k$, and each tends to $\pi/2$ as $k$ grows. So $F$ is continuous and strictly increasing, with $F(0)=0$ and $\lim_{k\to\infty}F(k)=n\pi/2$.
+Each term is continuous and strictly increasing in $k$, and each tends to $\frac{\pi}{2}$ as $k$ grows. So $F$ is continuous and strictly increasing, with $F(0)=0$ and $\lim_{k\to\infty}F(k)=\frac{n\pi}{2}$.
 
 For $n\ge 3$, that limit is greater than $\pi$, so there's some finite $K>0$ with $F(K)>\pi$. By the intermediate value theorem, $F(k)=\pi$ for some $k$ between $0$ and $K$. Since $F$ is strictly increasing, it can hit $\pi$ only once.
 
