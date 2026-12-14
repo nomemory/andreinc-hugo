@@ -738,11 +738,16 @@ body.arcade-game:has(.jump-game) {
 }
 .jump-game-robot, .jump-game-loading-robot {
   container-type: inline-size;
-  aspect-ratio: var(--jump-robot-aspect, 284 / 420);
   background-image: var(--jump-robot-art, var(--jump-robot-fallback));
   background-position: center bottom;
-  background-size: 100% 100%;
+  background-size: contain;
   background-repeat: no-repeat;
+}
+.jump-game-robot::before, .jump-game-loading-robot::before {
+  content: "";
+  display: block;
+  /* Match the sprite’s native height and keep the readout aligned with its screen. */
+  padding-bottom: calc(100% * 420 / 284);
 }
 .jump-game-robot {
   z-index: 4;

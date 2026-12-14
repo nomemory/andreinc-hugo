@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;background:#050914 url('/images/2026-11-20-the-botanical-garden-after-dark/greenhouse.jpg') center/cover;color:#fff4db;overflow:hidden;font-family:Georgia,serif;user-select:none;touch-action:none}
+body,canvas,main{position:absolute;inset:0;width:100%;height:100%}
+main{background:linear-gradient(90deg,#020610ba,transparent 90%),linear-gradient(0deg,#02061095,transparent 50%);display:flex;align-items:center;padding:8vw}
+section{text-shadow:0 2px 24px #000}
+small,a,p,nav{font:12px/1.6 system-ui;letter-spacing:.07em}
+small{text-transform:uppercase;letter-spacing:.24em;color:#e3c18d}
+h1{font-weight:400;font-size:clamp(38px,6.1vw,105px);line-height:1.04;letter-spacing:-.05em;margin:.32em 0 .65em}
+i{color:#f2d5a5}
+a{position:absolute;left:5vw;top:max(28px,env(safe-area-inset-top));color:inherit;text-decoration:none}
+button{color:inherit;background:#060d19aa;border:1px solid #fff3;cursor:pointer;border-radius:40px;font:inherit;touch-action:manipulation}
+button:hover,a:hover{color:white;border-color:white}
+#enter{background:#f4e4c8;color:#121824;padding:14px 24px;font-size:18px}
+#enter:hover{background:white}
+span{margin-left:20px}
+p{color:#ddd9ce;max-width:29em}
+nav{position:absolute;right:4vw;top:max(20px,env(safe-area-inset-top));display:flex;gap:8px}
+nav button{width:39px;height:39px;padding:8px;display:grid;place-items:center}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+#cc[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+#slash,#pause,#stick,#dot,.walking main{display:none}
+#sound[aria-pressed=true] #slash,.walking #pause,.walking #dot{display:block}
+#dot,#stick{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff9;width:4px;height:4px;box-shadow:0 1px 5px #000}
+#stick{width:90px;height:90px;background:#fff2;border:1px solid #fff6}
+#caption{position:absolute;bottom:10%;width:100%;text-align:center;pointer-events:none;font-size:clamp(18px,2vw,26px);padding:0 5%;white-space:pre-line;text-shadow:0 1px 5px black,0 1px 12px black}
+@media(max-width:700px){main{align-items:flex-end;padding-bottom:12vh}h1{font-size:10vw}small{font-size:10px}}
+@media(max-height:500px){main{padding-top:75px}h1{font-size:36px;margin:6px 0 15px}}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,#01041570 100%);z-index:0}
+main,nav,#stick,#caption,#dot{z-index:1}
+canvas{filter:saturate(.68) contrast(1.05)}
+body:after{background:radial-gradient(ellipse at 50% 45%,transparent 31%,#00040997 100%)}

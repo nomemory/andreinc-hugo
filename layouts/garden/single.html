@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ .Title }}</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/garden/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The garden at night"></canvas>
+<main>
+<a href="{{ (site.GetPage "/posts/2026-11-20-the-botanical-garden-after-dark").RelPermalink }}">← &nbsp; Back to article</a>
+<section>
+<small>Bucharest &nbsp; · &nbsp; Grădina Botanică</small>
+<h1>The Botanical Garden<br><i>after dark</i></h1>
+<button id="enter">Enter the garden <span>→</span></button>
+<p id="hint">Headphones recommended</p>
+</section>
+</main>
+<nav>
+<button id="cc" aria-pressed="true" aria-label="Captions">CC</button>
+<button id="sound" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z M16 9q3 3 0 6 M19 6q6 6 0 12"/><path id="slash" d="M3 3L21 21"/></svg></button>
+<button id="pause" aria-label="Pause">Ⅱ</button>
+</nav>
+<div id="stick"></div><div id="dot"></div>
+<div id="caption" role="status"></div>
+<script type="module" src="/garden/main.js"></script>
+</body></html>

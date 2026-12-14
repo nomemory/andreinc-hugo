@@ -105,7 +105,7 @@
   transform: translateY(-0.06em) rotate(4deg);
 }
 
-#book-of-life .life-inscription-words > :nth-child(3) {
+#book-of-life .life-inscription-words > .life-inscription-accent {
   color: var(--life-letter-blue);
   transform: translateY(-0.16em) rotate(-7deg) skewX(-5deg);
 }

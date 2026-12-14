@@ -39,4 +39,4 @@ Let me show you:
 
 {{< image_compare src="/images/2026-11-20-the-botanical-garden-after-dark/hanging-spheres.jpg" collection="2026-11-botanica-originals" file="hanging-spheres.png" caption="Four little moons" width="1448" height="1086" >}}
 
-Keep walking!
+[Keep walking!](/garden/)
