@@ -1,6 +1,6 @@
 +++
 date = '2026-12-13'
-draft = true
+draft = false
 title = 'The Recursive Bot'
 aliases = ['/2026/12/09/the-jumping-robot/', '/2026/12/09/the-recursive-bot/', '/2026/12/14/the-recursive-bot/']
 usekatex = true
