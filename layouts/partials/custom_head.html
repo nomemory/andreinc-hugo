@@ -47,6 +47,13 @@ var sc_remove_link=1;
     <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{ end }}
 
+{{ if .HasShortcode "book_of_life" }}
+    {{ $css := resources.Get "css/book-of-life.css" | fingerprint }}
+    {{ $js := resources.Get "js/book-of-life.js" | js.Build (dict "format" "esm") | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+    <script type="module" src="{{ $js.RelPermalink }}"></script>
+{{ end }}
+
 {{ range .Params.customJS }}
     <script src="{{ . }}"></script>
 {{ end }}

@@ -1,0 +1,286 @@
+#book-of-life {
+  --life-blue: #339cff;
+  --life-green: #00a240;
+  --life-orange: #e25507;
+  --life-red: #e02e2a;
+  --life-violet: #924ff7;
+  --life-letter-violet: #67487e;
+  --life-letter-blue: #325f83;
+  --life-button: #fff;
+  --life-button-hover: #eaf1f8;
+  display: grid;
+  container-type: inline-size;
+  gap: 0.3rem;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+#book-of-life .life-arcade-link {
+  justify-self: start;
+  font-size: 0.9rem;
+}
+
+#book-of-life .life-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#book-of-life .life-portrait {
+  position: relative;
+  padding-block-start: clamp(0.75rem, 2cqw, 1.25rem);
+  overflow: clip;
+}
+
+#book-of-life .life-portrait::before {
+  content: "";
+  display: block;
+  aspect-ratio: 1.5;
+}
+
+#book-of-life canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#book-of-life [data-face] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+#book-of-life [data-face].has-playable-facet {
+  cursor: pointer;
+}
+
+#book-of-life [data-pitch] {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-end: 0.5rem;
+  pointer-events: none;
+}
+
+#book-of-life .life-spiral {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#book-of-life .life-book-controls,
+#book-of-life .life-pages {
+  justify-content: center;
+}
+
+#book-of-life .life-book-controls:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+#book-of-life .life-score {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#book-of-life .life-inscription {
+  margin: 0.1rem 0.45rem 0.35rem;
+  color: var(--life-letter-violet);
+  font: italic 600 clamp(1.05rem, 3.8cqw, 1.7rem)/1.28 Baskerville, Palatino, Georgia, serif;
+  letter-spacing: 0.038em;
+  text-align: center;
+}
+
+#book-of-life .life-inscription-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.13em 0.36em;
+}
+
+#book-of-life .life-inscription-words > :nth-child(odd) {
+  transform: translateY(0.13em) rotate(-5deg);
+}
+
+#book-of-life .life-inscription-words > :nth-child(even) {
+  transform: translateY(-0.06em) rotate(4deg);
+}
+
+#book-of-life .life-inscription-words > :nth-child(3) {
+  color: var(--life-letter-blue);
+  transform: translateY(-0.16em) rotate(-7deg) skewX(-5deg);
+}
+
+#book-of-life [data-score] {
+  aspect-ratio: 3.78;
+}
+
+#book-of-life button {
+  box-sizing: border-box;
+  min-block-size: 2.25rem;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 2rem;
+  background: var(--life-button);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+#book-of-life button.life-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--meta-color);
+}
+
+#book-of-life button:hover:not(:disabled, .life-facet-control, [data-preset]) {
+  background: var(--life-button-hover);
+}
+
+#book-of-life button:is(.life-facet-control, [data-preset]) {
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf6;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 1px 3px #100b22;
+  pointer-events: auto;
+}
+
+#book-of-life button.life-facet-control::before,
+#book-of-life button.life-facet-control::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--life-facet-outline);
+  pointer-events: none;
+}
+
+#book-of-life button.life-facet-control::before {
+  z-index: -1;
+  inset: 5px;
+  background: conic-gradient(from 13deg at 48% 45%,
+    color-mix(in srgb, var(--life-facet-color) 76%, #201633) 0deg 64deg,
+    color-mix(in srgb, var(--life-facet-color) 45%, #160e24) 64deg 126deg,
+    color-mix(in srgb, var(--life-facet-color) 56%, #27192d) 126deg 198deg,
+    color-mix(in srgb, var(--life-facet-color) 68%, #2e244e) 198deg 262deg,
+    color-mix(in srgb, var(--life-facet-color) 52%, #150f38) 262deg 313deg,
+    color-mix(in srgb, var(--life-facet-color) 83%, #6e5373) 313deg);
+}
+
+#book-of-life button.life-facet-control::after {
+  z-index: -2;
+  inset: 3px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--life-facet-border) 68%, #fff4d2),
+    color-mix(in srgb, var(--life-facet-border) 70%, #271724) 70%);
+}
+
+#book-of-life button[data-preset] {
+  position: absolute;
+  inset-inline-start: var(--life-spiral-x);
+  inset-block-start: var(--life-spiral-y);
+  width: clamp(44px, 6.7cqw, 51px);
+  height: clamp(44px, 6.7cqw, 51px);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+#book-of-life button[data-reset] {
+  --life-facet-outline: polygon(18% 0, 75% 4%, 100% 37%, 91% 76%, 67% 100%, 31% 94%, 0 69%, 4% 29%);
+  --life-facet-border: var(--life-facet-color);
+  --life-facet-color: color-mix(in srgb, var(--life-blue) 58%, var(--life-violet));
+  position: relative;
+  justify-self: center;
+  width: clamp(70px, 11.6cqw, 90px);
+  height: 44px;
+  letter-spacing: 0.05em;
+}
+
+#book-of-life button[data-reset]::before { inset: 6px 2px; }
+#book-of-life button[data-reset]::after { inset: 5px 1px; }
+
+#book-of-life button[data-reset]:hover {
+  --life-facet-border: color-mix(in srgb, var(--life-facet-color) 60%, #ffdb9a);
+}
+
+#book-of-life button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#book-of-life :is(button, a, [data-face]):focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+#book-of-life [data-face]:focus-visible {
+  outline-offset: -3px;
+}
+
+#book-of-life :is([data-previous], [data-next]) {
+  min-inline-size: 2.25rem;
+  padding-inline: 0.45rem;
+}
+
+#book-of-life :is([data-previous], [data-next]) {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+#book-of-life .life-small {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#book-of-life .life-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#book-of-life [hidden] {
+  display: none;
+}
+
+@container (max-width: 500px) {
+  #book-of-life .life-portrait::before { aspect-ratio: 0.94; }
+  #book-of-life [data-score] { aspect-ratio: 2.45; }
+}
+
+@media (pointer: coarse) {
+  #book-of-life button { min-block-size: 44px; }
+  #book-of-life :is([data-previous], [data-next]) { min-inline-size: 44px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.arcade-game:has(#book-of-life) {
+    color-scheme: dark;
+    --background-color: #18171c;
+    --text-color: #f5f2f7;
+    --heading-color: var(--text-color);
+    --meta-color: #bdb8c6;
+    --border-color: #484550;
+    --link-color: #93c9ff;
+    --link-hover: #c0e0ff;
+  }
+
+  #book-of-life {
+    --life-green: #40c977;
+    --life-orange: #fb6a22;
+    --life-red: #ff6764;
+    --life-violet: #ad7bf9;
+    --life-letter-violet: #dcc8f0;
+    --life-letter-blue: #a6d9fc;
+    --life-button: #25232a;
+    --life-button-hover: #35313d;
+  }
+}

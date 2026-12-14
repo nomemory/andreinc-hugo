@@ -1,0 +1,40 @@
+<section id="book-of-life" aria-labelledby="book-of-life-title">
+  <a class="life-arcade-link" href="{{ .Page.CurrentSection.RelPermalink }}">← Arcade</a>
+  <h1 class="life-visually-hidden" id="book-of-life-title">{{ .Page.Title }}</h1>
+  <div class="life-portrait">
+    <canvas data-face role="button" tabindex="0" aria-label="Record a note from the portrait" aria-describedby="book-of-life-facet-keys">
+      A moving portrait with star eyes and a shadow that speaks out of time.
+    </canvas>
+    <div class="life-spiral" role="group" aria-label="Song presets" data-presets></div>
+    <span class="life-small" data-pitch aria-hidden="true"></span>
+  </div>
+  <span id="book-of-life-facet-keys" class="life-visually-hidden">Use the arrow keys to select a facet, then press Enter or Space to play it.</span>
+
+  <p class="life-inscription">
+    <span class="life-visually-hidden">press the polygons</span>
+    <span class="life-inscription-words" aria-hidden="true">
+      <span>press</span> <span>the</span> <span>polygons</span>
+    </span>
+  </p>
+
+  <button class="life-facet-control" type="button" data-reset aria-label="Reset score">reset</button>
+  <div class="life-score">
+    <canvas id="book-of-life-score" data-score role="img" aria-label="Empty score.">The Book of Life shows the recorded notes.</canvas>
+    <nav class="life-row life-book-controls" aria-label="Score controls">
+      <button type="button" data-resume hidden>Play loop</button>
+      <div class="life-row life-pages" role="group" aria-label="Book of Life pages" data-pages hidden>
+        <button class="life-quiet" type="button" aria-label="Previous pages" aria-controls="book-of-life-score" data-previous disabled>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <span class="life-small" data-page-number>Pages 1–2 of 2</span>
+        <button class="life-quiet" type="button" aria-label="Next pages" aria-controls="book-of-life-score" data-next disabled>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button class="life-quiet" type="button" data-follow hidden>Follow playback</button>
+      </div>
+    </nav>
+  </div>
+
+  <span class="life-visually-hidden" aria-live="polite" data-announcement></span>
+  <noscript><p>Enable JavaScript to play.</p></noscript>
+</section>
