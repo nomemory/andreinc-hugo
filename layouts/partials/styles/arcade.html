@@ -1,0 +1,36 @@
+<style>
+  .arcade-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1.15rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .arcade-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    background: #fff;
+    box-shadow: 0 3px 8px rgb(22 29 36 / 7%);
+    color: var(--heading-color);
+    font-weight: 700;
+  }
+
+  .arcade-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #f2f2f2;
+  }
+
+  .arcade-card span { padding: 0.8rem 1rem; }
+  .arcade-card:hover { border-color: var(--link-color); color: var(--link-color); }
+  .arcade-card:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+</style>

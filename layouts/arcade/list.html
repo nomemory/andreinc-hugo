@@ -6,9 +6,16 @@
   {{ $games := .RegularPages.ByWeight }}
   {{ with $games }}
     <h2>Play in the browser</h2>
-    <ul>
+    <ul class="arcade-gallery" role="list">
       {{ range . }}
-        <li><a href="{{ .RelPermalink }}">Play {{ .Title }}</a></li>
+        <li>
+          <a class="arcade-card" href="{{ .RelPermalink }}" aria-label="Play {{ .Title }}">
+            {{ with .Params.thumbnail }}
+              <img src="{{ . | relURL }}" width="720" height="405" alt="" decoding="async">
+            {{ end }}
+            <span>{{ .Title }}</span>
+          </a>
+        </li>
       {{ end }}
     </ul>
   {{ end }}

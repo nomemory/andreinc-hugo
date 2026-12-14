@@ -2,6 +2,7 @@
 date = '2024-04-24'
 draft = false
 title = 'The Sinusoidal Tetris'
+aliases = ['/blog/2024-04-24-the-sinusoidal-tetris/']
 categories = ['math', 'programming']
 tags = ['fourier', 'game-design']
 usekatex = true

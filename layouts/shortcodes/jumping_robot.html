@@ -1,43 +1,105 @@
-<section class="jump-game" data-jumping-robot aria-label="The Jumping Robot game">
-  <div class="jump-game-top">
-    <label>Puzzle <select data-level></select></label>
-    <span data-completed></span>
+<section class="jump-game" data-jumping-robot data-theme="industrial" data-art-base="{{ "games/jumping-robot/" | relURL }}" aria-label="{{ .Page.Title }} game">
+  <div class="jump-game-console" data-await-start inert>
+    <nav class="jump-game-console-body jump-game-level-navigation" aria-label="Puzzle navigation">
+      <button type="button" class="jump-game-icon-button" data-previous-level aria-label="Previous puzzle" title="Previous puzzle" disabled>&lt;&lt;</button>
+      <button type="button" class="jump-game-level-title" data-level-button aria-live="polite" aria-haspopup="dialog" aria-controls="jump-picker-{{ .Ordinal }}" title="Choose a puzzle">
+        <span class="jump-game-level-number" data-level-number></span>
+        <strong data-level-name></strong>
+      </button>
+      <button type="button" class="jump-game-icon-button" data-next-level aria-label="Next puzzle" title="Next puzzle">&gt;&gt;</button>
+    </nav>
   </div>
 
-  <div class="jump-game-board">
-    <div class="jump-game-track" aria-hidden="true">
-      <div class="jump-game-terrain" data-terrain></div>
-      <div class="jump-game-ghost" data-ghost></div>
-      <div class="jump-game-robot" data-robot><span></span></div>
-      <div class="jump-game-ticks">
-        {{ range seq 0 2 10 }}<span>{{ . }}</span>{{ end }}
+  <div class="jump-game-board" data-board>
+    <div class="jump-game-flight">
+      <p class="jump-game-calculation" data-calculation hidden></p>
+      <div class="jump-game-board-tools" data-await-start inert>
+        <button type="button" class="jump-game-icon-button" data-speed value="1" aria-label="Playback speed 1×" title="Cycle playback speed">1×</button>
+        <button type="button" class="jump-game-icon-button" data-show-solution aria-label="Show solution" title="Show solution">
+          <span class="jump-game-control-icon jump-game-solution-icon" aria-hidden="true"><span class="jump-game-solution-rays"></span></span>
+        </button>
+        <button type="button" class="jump-game-icon-button jump-game-sound" data-sound aria-pressed="false" aria-label="Sound" title="Turn sound on">
+          <span class="jump-game-control-icon jump-game-sound-icon" aria-hidden="true"></span>
+        </button>
       </div>
+      <p class="jump-game-wind-hint" data-wind-hint hidden>Powerful air currents. Select a vent.</p>
     </div>
-    <div class="jump-game-legend">
-      <span class="jump-game-exit-key">Exit <span data-exit></span></span>
-      <span class="jump-game-hazard-key" data-hazard-key>Hazards <span data-hazards></span></span>
+    <div class="jump-game-rows" id="jump-rows-{{ .Ordinal }}" data-rows data-await-start inert></div>
+    <template data-row-template>
+      <div class="jump-game-row">
+        <div class="jump-game-row-header" data-row-header>
+          <strong data-row-name hidden></strong>
+          <div class="jump-game-wind" data-wind role="img" hidden>
+            <span data-wind-formula></span>
+            <span class="jump-game-wind-reading" aria-hidden="true"><span class="jump-game-wind-arrow" data-wind-arrow></span><span data-wind-value></span></span>
+          </div>
+        </div>
+        <div class="jump-game-track" data-track>
+          <div class="jump-game-airflow">
+            <button type="button" class="jump-game-vent" data-vent aria-expanded="false" title="Show wind information" hidden>
+              <span class="jump-game-vent-arrow" data-vent-arrow aria-hidden="true"></span>
+            </button>
+            <span class="jump-game-gust" aria-hidden="true"></span>
+          </div>
+          <div class="jump-game-terrain" data-terrain aria-hidden="true"></div>
+          <canvas class="jump-game-trail" data-trail aria-hidden="true"></canvas>
+          <div class="jump-game-ticks" aria-hidden="true">
+            {{ range seq 0 2 10 }}<span>{{ . }}</span>{{ end }}
+          </div>
+        </div>
+      </div>
+    </template>
+    <div class="jump-game-ghost" data-ghost hidden></div>
+    <div class="jump-game-robot" data-robot aria-hidden="true" hidden><span class="jump-game-robot-x" data-robot-x></span></div>
+    <div class="jump-game-robot jump-game-robot-ghost" data-robot-ghost aria-hidden="true" hidden><span class="jump-game-robot-x" data-ghost-x></span></div>
+    <p class="jump-game-completion" data-completion role="status"></p>
+    <button type="button" class="jump-game-completion" data-completion-next aria-label="Solution complete. Next puzzle" hidden>Solution complete <span aria-hidden="true">→</span></button>
+    <div class="jump-game-loading" data-loading role="status" hidden>
+      <strong data-loading-level></strong>
+      <span class="jump-game-loading-robot" aria-hidden="true"><span class="jump-game-robot-x" data-loading-x></span></span>
+      <span>Loading <span class="jump-game-loading-lights" aria-hidden="true"></span></span>
     </div>
-    <ol class="jump-game-landings" data-landings aria-label="Landing positions">
-      <li><span>Start</span><strong>–</strong></li>
-      {{ range seq 5 }}<li><span>Jump {{ . }}</span><strong>–</strong></li>{{ end }}
-    </ol>
+    <div class="jump-game-splash" data-splash>
+      <h2>{{ .Page.Title }}</h2>
+      <p class="jump-game-splash-quote" data-splash-quote></p>
+      <span class="jump-game-loading-robot jump-game-splash-robot" aria-hidden="true"><span class="jump-game-robot-x" data-splash-x></span></span>
+      <button type="button" class="jump-game-start" data-start-game>Start game</button>
+    </div>
   </div>
-
-  <div class="jump-game-formula-bar">
-    <p class="jump-game-formula" data-formula></p>
-    <span data-preview></span>
+  <div class="jump-game-console" data-console data-await-start inert>
+    <div class="jump-game-console-body">
+      <ol class="jump-game-strip" data-jump-strip aria-label="Jump progress"></ol>
+      <div class="jump-game-panel jump-game-formula-bar">
+        <strong>Jump Rule</strong>
+        <p class="jump-game-formula" data-formula></p>
+      </div>
+      <div class="jump-game-panel jump-game-controls">
+        <label for="jump-a-{{ .Ordinal }}"><span><span data-a-label>Multiplier</span> <i>a</i> <output data-a-value></output></span><input id="jump-a-{{ .Ordinal }}" type="range" data-a></label>
+        <label for="jump-b-{{ .Ordinal }}"><span><span data-b-label>Offset</span> <i>b</i> <output data-b-value></output></span><input id="jump-b-{{ .Ordinal }}" type="range" data-b></label>
+        <p class="jump-game-preview" data-preview></p>
+        <button type="button" class="jump-game-run" data-run>Launch</button>
+      </div>
+      <p class="jump-game-status" data-status role="status"></p>
+    </div>
   </div>
-  <div class="jump-game-controls">
-    <label><span>Multiplier <i>a</i> <output data-a-value></output></span><input type="range" data-a></label>
-    <label><span>Offset <i>b</i> <output data-b-value></output></span><input type="range" data-b></label>
-  </div>
-
-  <div class="jump-game-actions">
-    <button type="button" class="jump-game-run" data-run>Run 5 jumps</button>
-    <button type="button" data-next hidden>Next puzzle</button>
-  </div>
-  <p class="jump-game-status" data-status role="status">Land in the exit on jump five.</p>
-  <details><summary>Hint</summary><p data-hint></p></details>
+  <dialog class="jump-game-dialog" data-level-picker id="jump-picker-{{ .Ordinal }}" aria-labelledby="jump-picker-title-{{ .Ordinal }}">
+    <header>
+      <div>
+        <h2 id="jump-picker-title-{{ .Ordinal }}">Choose a puzzle</h2>
+        <p data-completed></p>
+      </div>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </header>
+    <div class="jump-game-picker-body" data-picker-groups></div>
+  </dialog>
+  <template data-picker-card>
+    <button class="jump-game-level-card" type="button">
+      <span class="jump-game-picker-number" data-picker-number></span>
+      <strong data-picker-name></strong>
+      <span data-picker-jumps></span>
+      <span class="jump-game-level-cleared" data-picker-cleared role="img" aria-label="Cleared" hidden>✓</span>
+    </button>
+  </template>
   <noscript><p>Enable JavaScript to play.</p></noscript>
 </section>
 {{ $game := resources.Get "js/jumping-robot.js" | js.Build (dict "format" "esm") | fingerprint }}

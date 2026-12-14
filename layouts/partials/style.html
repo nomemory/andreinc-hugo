@@ -1,5 +1,9 @@
 {{ partial "styles/base.html" . }}
 
+{{ if and .IsSection (eq .Section "arcade") }}
+  {{ partial "styles/arcade.html" . }}
+{{ end }}
+
 {{ if or (.HasShortcode "image_popup") (.HasShortcode "text_popup") .Params.imagePopups }}
   {{ partial "styles/image-popup.html" . }}
 {{ end }}
